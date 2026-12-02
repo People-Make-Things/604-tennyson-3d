@@ -2,7 +2,7 @@
 
 Live: https://604-tennyson-3d-nine.vercel.app
 
-A browser 3D model of 604 Tennyson Ave, Palo Alto, CA 94301, on the corner of Tennyson Ave and Webster St. It has 5 bedrooms, 2.5 baths and about 3,078 sq ft. Click a room to see its photos and jump to that spot in the house tour video. You can also walk through the house, split the two floors apart, show the roof and furniture, and download a .glb file.
+A browser 3D model of 604 Tennyson Ave, Palo Alto, CA 94301, on the corner of Tennyson Ave and Webster St. It has 5 bedrooms, 2.5 baths, about 3,078 sq ft and three levels (main, upper and an unfinished basement). Click a room to see its photos and jump to that spot in the house tour video. You can also walk through the house (F switches level), split the levels apart, view the basement on its own, show the roof and furniture, and download a .glb file.
 
 ## What is measured and what is estimated
 
@@ -11,11 +11,12 @@ A browser 3D model of 604 Tennyson Ave, Palo Alto, CA 94301, on the corner of Te
 | Outer walls (footprint) | City of Palo Alto building outline, via OpenStreetMap way 231878571 | Measured. 2,761 sq ft ground footprint, about 61 ft along Tennyson and 58 ft deep |
 | Which way the house faces, corner side | Outline plus street data | Measured. Front faces Tennyson, the den wing faces Webster |
 | Roof shape, 3 front dormers, kitchen skylights, back balcony, wisteria spot | Esri World Imagery aerial photo (zoom 20), lined up with the outline | Read from the photo. Heights and pitch are estimates |
-| Rooms inside: names, order, photos | 3:15 house tour video + 14 listing photos | Estimated. There is no public floor plan, so room sizes are guesses |
-| Upstairs layout | Dormer positions + tour video | Estimated |
+| Rooms, sizes, doors, closets, stairs, upper level, roof terrace, basement | Listing floor plan by Blu Skye Media (`source/floor-plan/`), added Dec 1, 2026 | From the plan. The plan says its sizes are approximate. It is mirrored left to right and stretched about 6% so it fits the measured outline |
+| Where the basement sits under the house | Plan draws it apart from the other levels; placed by its stair | Estimate |
+| Which photo belongs to which room | Tour video order + listing photos | Mostly clear; the front bedroom and upstairs bedroom photos are best guesses |
 | Driveway side | Not visible in any source | Guess |
 
-The first version (Nov 26) was built before the outline and aerial photo were used. It was narrower (48 ft) and mirrored left to right. This version fixes both.
+Version history: v1 (Nov 26) guessed the rooms from the video. v2 (Nov 26) moved the outer walls and roof onto the city outline and aerial photo. v3 (Dec 1) rebuilds every room from the listing floor plan: the upstairs is 2 bedrooms, a bath and a big roof terrace (not 3 bedrooms and a balcony), the main level has 3 bedrooms including the office, and the basement is new. Earlier versions are kept as git tags `archive/before-footprint-rebuild-2026-11-26` and `archive/before-floor-plan-2026-12-01`.
 
 ## Listing facts (Zillow, captured Nov 26, 2026)
 
@@ -47,6 +48,7 @@ The first version (Nov 26) was built before the outline and aerial photo were us
 | `source/osm-building-outlines.geojson` | Building outlines for this house and its neighbors |
 | `source/aerial/` | Aerial photo of the block, the same photo with city outlines drawn on, and a crop turned to the house's own grid (8 px per ft) |
 | `source/youtube-video-info.json` | Tour video details |
+| `source/floor-plan/` | The listing floor plan (Blu Skye Media) the rooms are built from |
 
 ## Run it locally
 
@@ -59,9 +61,9 @@ Then open http://localhost:8000. Opening the file directly also works, but some 
 ## How the model is set up
 
 - 1 unit = 1 ft. `x` runs along Tennyson Ave (0 is the wall facing Webster St), `z` runs away from the street (0 is the front of the den wing).
-- `OUTLINE` holds the measured footprint. `ROOMS` holds each room as a rectangle with its photos and tour timestamp. `OPEN` holds doors and windows.
-- The main roof ridge runs parallel to Tennyson at `z = 28`. Upstairs wall heights follow the roof slope, with extra height at the three dormers.
+- `ROOMS` holds each room as one or more rectangles (`f`: -1 basement, 0 main, 1 upper) with its floor-plan size, photos and tour timestamp. `OPEN` holds doors and windows. Plan pixels were converted with x = (618 - px) / 6.68 and z = (830 - py) / 6.81; the upper level is shifted 365 px so its stair lines up with the main stair.
+- The upper roof ridge runs parallel to Tennyson at `z = 23`. Upstairs wall heights follow the roof slope, with extra height at the three front dormers and the shed dormer over the terrace door.
 
 ## Credits
 
-Listing photos and video: Bin Zhou, Open Realty. Building outlines: OpenStreetMap contributors (ODbL), from City of Palo Alto data. Aerial imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics).
+Listing photos and video: Bin Zhou, Open Realty. Floor plan: Blu Skye Media (bsm.photos). Building outlines: OpenStreetMap contributors (ODbL), from City of Palo Alto data. Aerial imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics).
