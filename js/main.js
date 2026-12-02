@@ -263,7 +263,7 @@ async function start() {
   function setView(v) {
     view = v;
     document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-    G.f0.visible = v === 'all' || v === 'x' || v === 'g'; G.f1.visible = v === 'all' || v === 'x' || v === 'u'; G.fb.visible = v === 'b';
+    G.f0.visible = v === 'all' || v === 'x' || v === 'g'; G.f1.visible = v === 'all' || v === 'x' || v === 'u'; G.fb.visible = v !== 'u';
     const gOn = $('#tGarden').checked && v !== 'b'; G.garden.visible = G.trees.visible = G.nb.visible = gOn;
     G.f1.position.y = v === 'x' ? XOFF : 0;
     G.roof.position.y = v === 'x' ? XOFF * 2 : 0;
@@ -322,7 +322,6 @@ async function start() {
   });
   addEventListener('keydown', e => { keys[e.code] = true; if (walking && e.code === 'KeyF') {
     walkFloor = walkFloor === 0 ? 1 : walkFloor === 1 ? -1 : 0;
-    G.fb.visible = walkFloor === -1; G.garden.visible = G.trees.visible = G.nb.visible = walkFloor !== -1 && $('#tGarden').checked;
     if (walkFloor === 1) camera.position.set(36.8, 0, 29.9); else if (walkFloor === -1) camera.position.set(28, 0, 33); else camera.position.set(28, 0, 28.5); } });
   addEventListener('keyup', e => keys[e.code] = false);
 

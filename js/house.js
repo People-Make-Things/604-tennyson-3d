@@ -366,6 +366,8 @@ function buildFixtures(B) {
     const X0 = sx(41), X1 = sx(44.5), Za = sz(38.9), Zb = sz(31.6), d = (Za - Zb) / 10;
     for (let i = 0; i < 10; i++) { const z = Za - (i + 1) * d, y = -(i + 1) * 0.8; B.box(FB, 'foundation', X0, z, X1, z + d, -8, y - 0.1); B.box(FB, 'stair', X0, z, X1, z + d + 0.05, y - 0.1, y); }
     B.box(F0, 'woodtrim', sx(40.75), Zb, sx(40.9), Za, 2.8, 3.0);
+    B.box(F0, 'woodtrim', sx(40.75), Zb - 0.15, X1 + 0.2, Zb, 2.8, 3.0);
+    for (let x = sx(40.9) + 0.3; x < X1 + 0.1; x += 0.45) B.box(F0, 'woodtrim', x - 0.03, Zb - 0.1, x + 0.03, Zb - 0.04, 0, 2.8);
     for (let z = Zb + 0.3; z < Za; z += 0.45) B.box(F0, 'woodtrim', sx(40.8), z - 0.03, sx(40.86), z + 0.03, 0, 2.8);
   }
   // living room fireplace on the back wall, den stone fireplace on the entry wall
