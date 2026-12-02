@@ -4,92 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>604 Tennyson Ave | 3D house model</title>
+<meta name="description" content="Real-time 3D model of 604 Tennyson Ave, Palo Alto: 5 bed, 2.5 bath, about 3,078 sq ft, on the corner of Tennyson Ave and Webster St.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/hdri/sky_2k.hdr" as="fetch" crossorigin>
 <style>
-:root{
-  --sage:#DCE3D5; --paper:#F5F6F1; --ink:#1E2B22; --muted:#5E6B60; --door:#A3302A; --line:#C3CCBD;
-}
+:root{ --glass:rgba(250,250,247,.82); --ink:#1B241E; --muted:#5B655D; --line:rgba(30,43,34,.12); --accent:#9E2B25; }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--sage);color:var(--ink);font:15px/1.45 "Schibsted Grotesk",system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#BFD0DC;color:var(--ink);font:14px/1.45 "Schibsted Grotesk",system-ui,sans-serif}
 #app{position:fixed;inset:0}
 #app canvas{display:block}
-.lbl{font:500 12px/1 "Schibsted Grotesk",sans-serif;color:var(--ink);background:rgba(245,246,241,.88);padding:4px 7px;border-radius:4px;white-space:nowrap;pointer-events:none;transform:translateY(-6px)}
-.lbl.out{background:rgba(220,227,213,.85);color:#3B4A3E}
-.lbl.mini{font-size:10px;padding:2px 5px;background:rgba(245,246,241,.72);color:var(--muted)}
-.lbl.sel{background:var(--door);color:#fff}
-nav{position:fixed;left:16px;top:16px;bottom:16px;width:268px;background:rgba(245,246,241,.94);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;overflow:auto;display:flex;flex-direction:column;gap:16px}
-h1{font-size:22px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
-.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.lbl{font:500 12px/1 "Schibsted Grotesk",sans-serif;color:var(--ink);background:rgba(250,250,247,.9);padding:5px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;transform:translateY(-6px);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lbl.out{background:rgba(236,240,232,.86);color:#334036}
+.lbl.street{background:rgba(30,36,32,.55);color:#fff;letter-spacing:.04em;text-transform:uppercase;font-size:10.5px}
+.lbl.sel{background:var(--accent);color:#fff}
+.lbl.mini{font-size:10px;padding:2px 5px;background:rgba(250,250,247,.72);color:var(--muted)}
+nav{position:fixed;left:14px;top:14px;bottom:14px;width:272px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:18px 16px 14px;overflow:auto;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px rgba(20,30,25,.14)}
+h1{font-size:22px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.015em}
+.sub{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.cap{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.seg button,.actions button,.rooms button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:7px 8px;cursor:pointer;text-align:left}
+.seg.four{grid-template-columns:repeat(4,1fr)}
+.seg button,.actions button,.actions a,.rooms button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--ink);border-radius:7px;padding:7px 8px;cursor:pointer;text-align:left;text-decoration:none}
+.seg.four button{text-align:center;padding:7px 2px}
 .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.toggles{display:grid;gap:6px;font-size:13px}
-.toggles label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12.5px}
+.toggles label{display:flex;gap:7px;align-items:center;cursor:pointer}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.actions button.primary{background:var(--door);border-color:var(--door);color:#fff}
-.rooms h2{font-size:13px;font-weight:700;margin:10px 0 6px}
+.actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.rooms h2{font-size:12.5px;font-weight:700;margin:10px 0 4px}
 .rooms h2:first-child{margin-top:0}
-.rooms ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.rooms ul{list-style:none;margin:0;padding:0;display:grid;gap:1px}
 .rooms button{width:100%;border-color:transparent;background:transparent;padding:4px 6px;display:flex;justify-content:space-between}
 .rooms button span{color:var(--muted)}
 .rooms button:hover,.rooms button.on{background:#fff;border-color:var(--line)}
-.facts{font-size:13px}.facts summary{cursor:pointer;font-weight:500}.facts ul{margin:6px 0 0;padding-left:16px;color:var(--muted);display:grid;gap:2px}
-.note{font-size:12px;color:var(--muted);margin:0;border-top:1px solid var(--line);padding-top:10px}
-button:focus-visible,input:focus-visible{outline:2px solid var(--door);outline-offset:2px}
-#panel{position:fixed;right:16px;top:16px;bottom:16px;width:340px;background:rgba(245,246,241,.97);border:1px solid var(--line);border-radius:10px;padding:18px;overflow:auto}
+.facts{font-size:12.5px}.facts summary{cursor:pointer;font-weight:500}.facts ul{margin:6px 0 0;padding-left:16px;color:var(--muted);display:grid;gap:2px}
+.note{font-size:11.5px;color:var(--muted);margin:0;border-top:1px solid var(--line);padding-top:10px}
+.note a{color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#panel{position:fixed;right:14px;top:14px;bottom:14px;width:340px;background:rgba(250,250,247,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:18px;overflow:auto;box-shadow:0 10px 30px rgba(20,30,25,.14)}
 #panel[hidden]{display:none}
 #panel .x{position:absolute;right:10px;top:10px;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--muted)}
-#panel .fl{margin:0;color:var(--muted);font-size:13px}
+#panel .fl{margin:0;color:var(--muted);font-size:12.5px}
 #panel h2{margin:2px 0 4px;font-size:21px;line-height:1.15}
-#panel .size{margin:0 0 10px;font-size:13px;color:var(--muted)}
+#panel .size{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
 #panel .desc{margin:0 0 10px}
-#panel .idea{margin:0 0 12px;padding:8px 10px;background:#fff;border-left:3px solid var(--door);font-size:14px}
-#panel .watch{font:inherit;font-size:13px;border:0;background:var(--ink);color:#fff;border-radius:6px;padding:8px 10px;cursor:pointer;margin-bottom:12px}
+#panel .idea{margin:0 0 12px;padding:8px 10px;background:#fff;border-left:3px solid var(--accent);font-size:13.5px}
+#panel .watch{font:inherit;font-size:12.5px;border:0;background:var(--ink);color:#fff;border-radius:7px;padding:8px 10px;cursor:pointer;margin-bottom:12px}
 #panel .photos{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#panel .photos img{width:100%;height:150px;object-fit:cover;border-radius:4px;cursor:zoom-in;display:block}
+#panel .photos img{width:100%;height:150px;object-fit:cover;border-radius:5px;cursor:zoom-in;display:block}
 #panel .photos img.wide{grid-column:1/-1;height:190px}
 dialog{border:0;border-radius:10px;padding:0;background:#000;max-width:92vw;max-height:92vh}
 dialog::backdrop{background:rgba(20,28,22,.7)}
 dialog img,dialog video{display:block;max-width:92vw;max-height:86vh}
 dialog form{position:absolute;right:8px;top:8px}
 dialog form button{font:inherit;border:0;border-radius:6px;padding:6px 10px;background:#fff;cursor:pointer}
-#walkhint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px}
-#walkhint[hidden]{display:none}
+#walkhint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(27,36,30,.85);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px}
+#walkhint[hidden],#cross[hidden]{display:none}
 #cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--ink)}
-#cross[hidden]{display:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#BFD0DC,#E9EDE6);transition:opacity .8s ease;z-index:5}
+#loading.done{opacity:0;pointer-events:none}
+#loading div{text-align:center}
+#loading h2{margin:0 0 6px;font-size:20px}
+#loading p{margin:0;color:var(--muted);font-size:13px}
 @media (max-width:760px){
   nav{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:42vh}
   #panel{left:8px;right:8px;top:8px;width:auto;bottom:auto;max-height:50vh}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script>window.IMG_DATA=null;window.VIDEO_SRC='604-tennyson-house-tour.mp4';</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div id="app"></div>
+<div id="loading"><div><h2>604 Tennyson Ave</h2><p>Starting the renderer</p></div></div>
 <nav aria-label="Model controls">
   <div>
     <h1>604 Tennyson Ave</h1>
     <p class="sub">Palo Alto | 5 bed | 2.5 bath | ~3,078 sq ft | 3 levels | corner of Tennyson Ave and Webster St</p>
   </div>
-  <div class="seg" role="group" aria-label="Floors">
-    <button data-view="all" class="on">Whole house</button>
-    <button data-view="x">Pulled apart</button>
-    <button data-view="g">Main level</button>
-    <button data-view="u">Upper level</button>
-    <button data-view="b">Basement</button>
+  <div>
+    <p class="cap">Camera</p>
+    <div class="seg four" role="group" aria-label="Camera">
+      <button data-shot="street">Street</button><button data-shot="hero">Corner</button><button data-shot="garden">Garden</button><button data-shot="aerial">Above</button>
+    </div>
+  </div>
+  <div>
+    <p class="cap">Light</p>
+    <div class="seg four" role="group" aria-label="Time of day">
+      <button data-time="morning">Morning</button><button data-time="noon">Noon</button><button data-time="afternoon">3:30 pm</button><button data-time="golden">Sunset</button>
+    </div>
+  </div>
+  <div>
+    <p class="cap">Floors</p>
+    <div class="seg" role="group" aria-label="Floors">
+      <button data-view="all" class="on">Whole house</button>
+      <button data-view="x">Pulled apart</button>
+      <button data-view="g">Main level</button>
+      <button data-view="u">Upper level</button>
+      <button data-view="b">Basement</button>
+    </div>
   </div>
   <div class="toggles">
-    <label><input type="checkbox" id="tRoof"> Roof</label>
-    <label><input type="checkbox" id="tLabels" checked> Room names</label>
+    <label><input type="checkbox" id="tRoof" checked> Roof</label>
+    <label><input type="checkbox" id="tLabels"> Room names</label>
     <label><input type="checkbox" id="tFurn"> Sample furniture</label>
     <label><input type="checkbox" id="tGarden" checked> Garden</label>
   </div>
   <div class="actions">
     <button id="walk" class="primary">Walk inside</button>
-    <button id="glb">Download .glb</button>
+    <a id="glb" href="604-tennyson-ave.glb" download>Download .glb</a>
   </div>
   <div class="rooms" id="rooms"></div>
   <details class="facts"><summary>Listing facts (Zillow, Nov 26 2026)</summary><ul>
@@ -104,7 +128,7 @@ dialog form button{font:inherit;border:0;border-radius:6px;padding:6px 10px;back
     <li>Owner pays yard service; tenant pays utilities and internet</li>
     <li>Parcel 124-03-001 | listed by Bin Zhou, Open Realty</li>
   </ul></details>
-  <p class="note">Room sizes come from the listing floor plan (Blu Skye Media), shown in meters and feet. The plan says its sizes are approximate, so measure on site before buying big pieces. Rooms without a size on the plan are marked ~ and are estimates. Roof and dormers come from the aerial photo.</p>
+  <p class="note">Rooms, sizes, doors and stairs follow the listing floor plan (Blu Skye Media), shown in meters and feet. The plan says its sizes are approximate, so measure on site before buying big pieces. Rooms marked ~ have no size on the plan. Roof, yard and trees are estimates. <a href="classic.html">Simple version</a>.</p>
 </nav>
 <aside id="panel" hidden aria-live="polite">
   <button class="x" aria-label="Close">&times;</button>
@@ -114,578 +138,8 @@ dialog form button{font:inherit;border:0;border-radius:6px;padding:6px 10px;back
 </aside>
 <dialog id="lb"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
 <dialog id="vd"><form method="dialog"><button>Close</button></form><video controls playsinline preload="none"></video></dialog>
-<div id="walkhint" hidden>W A S D to move | mouse to look | F to switch level | Esc to exit</div>
+<div id="walkhint" hidden>W A S D to move | Shift to hurry | mouse to look | F to switch level | Esc to exit</div>
 <div id="cross" hidden></div>
-
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-
-const img = n => (window.IMG_DATA && window.IMG_DATA[n]) || ('img/' + n + '.jpg');
-const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
-
-// ---------- data (1 unit = 1 ft; x runs along Tennyson Ave toward the northeast, z runs away from the street) ----------
-// Rooms, doors, stairs and levels: listing floor plan (Blu Skye Media), mirrored so it lines up with the measured outline.
-// The plan is scaled onto the City of Palo Alto building outline (61.4 ft along Tennyson, 57.7 ft deep).
-// x = 0 is the wall facing Webster St (corner side).
-const FY = {'-1':-8, 0:0, 1:10};
-const EAVE_F = 12, EAVE_B = 34, RIDGE_Z = 23, KNEE = 4.5, PITCH = 0.65, FLAT = 8.5;
-const DORMERS = [[26.6, 12.5], [53, 16.9]]; // [x centre, front wall z]
-const hU = (z, x) => {
-  let h = Math.min(FLAT, KNEE + PITCH*Math.min(z - EAVE_F, EAVE_B - z));
-  if (x != null && z < 19 && DORMERS.some(([c]) => Math.abs(x - c) < 2.6)) h = Math.max(h, 7.4);
-  if (x != null && z > 26 && x > 38 && x < 45.2) h = Math.max(h, 8.2);
-// shed dormer over the terrace door
-  return Math.max(0.5, h);
-};
-const HFN = {'-1':() => 7.6, 0:() => 9, 1:hU};
-const C = { wall:'#F4F2EC', den:'#6E3B22', bathG:'#DCE7D8', half:'#C9CCC6',
-  oak:'#B4743F', oakDark:'#8A4E2A', terra:'#B65A3E', tileBlue:'#3D5A66', tileBeige:'#B9AE98', tileWhite:'#E3E3DD',
-  brick:'#9C4A36', deck:'#A39C8C', grass:'#8FAF6B', grass2:'#7FA05E', concrete:'#CFCBC3', gravel:'#B7B1A4',
-  slab:'#A9A59C', cwall:'#C9C5BB' };
-
-// The plan is drawn a bit larger than its own room sizes. KX/KZ shrink the house so rooms match the sizes written on the plan.
-const KX = 0.93, KZ = 0.95;
-
-const ROOMS = [
- // ground floor
- {id:'living',f:0,r:[17.7,20.6,44.9,41.1],dims:'22 x 19',name:'Living room',floor:C.oak,hole:[40.9,31.6,44.6,38.9],lbl:[30,30],
-  desc:'Largest room on the main level. Fireplace on the back wall, the stair up along the east wall with the basement stair behind it. Double doors to the dining room, a door to the den and a door to the family room.',
-  idea:'Living room / lounge', imgs:['z07','z08','v018','v019','v056'], t:16},
- {id:'entry',f:0,r:[20.7,15.4,28.1,20.6],name:'Entry',floor:C.oak,
-  desc:'Small front hall right behind the main door, with a coat closet. It opens straight into the living room.', imgs:['v016','v018'], t:12},
- {id:'clE',f:0,r:[17.7,15.4,20.7,20.6],name:'Closet',floor:C.oak,mini:true,desc:'Coat closet by the front door.',imgs:[],t:null},
- {id:'den',f:0,r:[0,10.8,17.7,27.5],dims:'15.5 x 15.5',name:'Den',floor:C.oakDark,wall:C.den,
-  desc:'Wood-paneled room with a stone fireplace, built-in shelves and windows on the Webster St side. Has its own side door off the front porch, and opens to the living room, dining room and the office.',
-  idea:'Office', imgs:['z09','v030','v032','v034'], t:28},
- {id:'office',f:0,r:[0,0,14.2,10.8],dims:'14 x 10',name:'Office / bedroom',floor:C.oak,
-  desc:'Front corner room with a bay window, its own closet and a half bath. Counts as one of the 5 bedrooms.',
-  idea:'Office or guest room', imgs:[], t:null},
- {id:'half',f:0,r:[14.2,0,17.7,5.1],name:'Half bath',floor:C.tileBeige,wall:C.half,
-  desc:'Powder room off the office/bedroom, with a wall-mounted sink and toilet.', imgs:['v047'], t:42},
- {id:'clO',f:0,r:[14.2,5.1,17.7,10.8],name:'Closet',floor:C.oak,mini:true,desc:'Office/bedroom closet.',imgs:[],t:null},
- {id:'dining',f:0,r:[0,27.5,17.7,39.7],dims:'15.5 x 11',name:'Dining room',floor:C.oak,
-  desc:'Formal dining room between the den and the kitchen, with built-in cabinets. Double doors to the living room and a side door outside.',
-  idea:'Meeting room', imgs:['z06'], t:56},
- {id:'kitchen',f:0,r:[0,39.7,17.7,52.1],more:[[7.2,52.1,17.7,58.5]],dims:'16 x 17.5',name:'Kitchen / breakfast nook',floor:C.terra,lbl:[9,46],
-  desc:'Kitchen with a breakfast nook in the back bump-out. Vaulted ceiling with skylights, terracotta tile floor, oak cabinets and a peninsula toward the dining room. A door in the nook goes out to the back steps.',
-  imgs:['z04','z03','z05','v080','v081','v082','v083'], t:60},
- {id:'laundry',f:0,r:[17.7,41.1,24.4,49.2],name:'Laundry',floor:C.terra,
-  desc:'Washer and dryer between the kitchen and the family room, with a door to each.', imgs:['v086'], t:84},
- {id:'family',f:0,r:[24.4,41.1,44.9,57.7],dims:'19 x 15.5',name:'Family room',floor:C.oak,
-  desc:'Back room with a beamed ceiling and French doors to the back steps and garden. The roof terrace sits on top of it.',
-  idea:'Team lounge', imgs:['z11','v090','v092','v094'], t:88},
- {id:'hall',f:0,r:[44.9,31.6,51.8,41.1],name:'Hall',floor:C.oak,
-  desc:'Small hall off the living room that links the two main-level bedrooms and the full bath. Has a linen closet.', imgs:[], t:null},
- {id:'clH',f:0,r:[49.1,38.2,51.8,41.1],name:'Closet',floor:C.oak,mini:true,desc:'Hall closet.',imgs:[],t:null},
- {id:'bathG',f:0,r:[51.8,34.2,61.4,41.1],name:'Full bath',floor:C.tileBlue,wall:C.bathG,
-  desc:'Main-level full bath. Green botanical wallpaper, white subway tile, pedestal sink, toilet and tub.',
-  imgs:['z12','v106','v108','v110'], t:102},
- {id:'bedB',f:0,r:[44.9,41.1,61.4,51.8],dims:'15 x 10',name:'Back bedroom',floor:C.oak,
-  desc:'Main-level bedroom at the back corner with a closet and French doors to the patio.', imgs:[], t:null},
- {id:'clB',f:0,r:[58.4,41.1,61.4,45.5],name:'Closet',floor:C.oak,mini:true,desc:'Back bedroom closet.',imgs:[],t:null},
- {id:'bedF',f:0,r:[44.9,16.5,61.4,31.6],dims:'15 x 14',name:'Front bedroom',floor:C.oak,
-  desc:'Main-level front corner bedroom with a wall of closets. The photo match is a best guess from the tour order.', imgs:['z13'], t:112},
- {id:'clF',f:0,r:[51.8,31.6,61.4,34.2],name:'Closet',floor:C.oak,mini:true,desc:'Front bedroom closets.',imgs:[],t:null},
- // upstairs
- {id:'landing',f:1,r:[38.3,20.3,44.9,33.5],name:'Stair landing',floor:C.oak,hole:[40.9,20.6,44.6,30.8],lbl:[39.6,31.9],
-  desc:'Top of the stair. Doors to both bedrooms, the bath and the roof terrace.', imgs:['v140','v128','v124'], t:122},
- {id:'bedR',f:1,r:[17.4,20.3,31.5,33.5],more:[[17.4,12.5,28.1,20.3],[31.5,27,38.3,33.5]],dims:'18 x 18',name:'Large bedroom',floor:C.oak,lbl:[25,26],
-  desc:'Largest bedroom, on the Webster St side under the roof. Three walk-in closets and a dormer window to the front.',
-  imgs:['z14','v137','v142','v138','v141'], t:134},
- {id:'wicA',f:1,r:[17.4,28.6,24.4,33.5],name:'WIC',floor:C.oak,mini:true,desc:'Walk-in closet.',imgs:[],t:null},
- {id:'wicB',f:1,r:[17.4,12.5,24.4,19.1],name:'WIC',floor:C.oak,mini:true,desc:'Walk-in closet.',imgs:[],t:null},
- {id:'wicC',f:1,r:[24.4,12.5,28.1,16],name:'WIC',floor:C.oak,mini:true,desc:'Walk-in closet.',imgs:[],t:null},
- {id:'bedL',f:1,r:[44.9,16.9,61.4,33.5],dims:'15 x 15',name:'Corner bedroom',floor:C.oak,
-  desc:'Upstairs bedroom on the northeast corner with a walk-in closet and a front dormer. No clear photo of this room in the tour.', imgs:[], t:null},
- {id:'wicL',f:1,r:[55.1,28.3,61.4,33.5],name:'WIC',floor:C.oak,mini:true,desc:'Walk-in closet.',imgs:[],t:null},
- {id:'bathU',f:1,r:[31.5,20.3,38.3,27],name:'Full bath (upstairs)',floor:C.tileWhite,
-  desc:'Tub with hand shower under the roof slope, cast-iron wall sink and toilet. Between the two upstairs bedrooms.', imgs:['z10','v151','v153'], t:146},
- // basement
- {id:'base',f:-1,r:[3.5,26.9,45.8,43.1],dims:'39 x 15',name:'Unfinished basement',floor:C.slab,wall:C.cwall,lbl:[24,35],
-  desc:'Unfinished basement under the living and dining rooms. The stair comes down from behind the main stair in the living room. Where it sits under the house is read from the plan, which draws it apart from the other levels.', imgs:[], t:null},
- // outside
- {id:'porch',f:0,r:[17.7,9.5,28.1,15.4],name:'Front porch',floor:C.brick,out:true,lbl:[22.9,11.5],
-  desc:'Brick porch at the end of the front walk, tucked next to the gabled den wing. The main door (red, with glass side panels) is straight ahead. A second door on the right side goes into the den.', imgs:['z01','v014','v016'], t:10},
- {id:'patio',f:0,r:[44.9,51.8,56.1,57.3],name:'Patio',floor:C.brick,out:true,
-  desc:'Small patio outside the back bedroom French doors.', imgs:[], t:null},
- {id:'stoopF',f:0,r:[31.4,57.7,37.4,62.4],name:'Back steps',floor:C.brick,out:true,
-  desc:'Landing outside the family room French doors.', imgs:[], t:null},
- {id:'stoopK',f:0,r:[10.5,58.5,16.6,63],name:'Kitchen steps',floor:C.brick,out:true,
-  desc:'Landing outside the breakfast nook door, next to the wisteria pergola.', imgs:[], t:null},
- {id:'terrace',f:1,r:[24.4,33.5,44.9,54.8],dims:'19.5 x 20.5',name:'Roof terrace',floor:C.deck,out:true,
-  desc:'Large roof terrace on top of the family room, reached through a door from the stair landing.', imgs:['v133'], t:128},
- {id:'pergola',f:0,r:[-5,52.5,7,66],name:'Wisteria pergola',floor:C.brick,out:true,
-  desc:'Wooden pergola wrapped in old wisteria behind the kitchen. The purple wisteria shows on the aerial photo here.', imgs:['v074','v078'], t:72},
- {id:'front',f:0,r:[-40,-35,66,-3],name:'Front yard',floor:C.grass,out:true,
-  desc:'Lawn on Tennyson Ave, straight concrete walk from the gate to the porch steps, shrubs and maples along the house.', imgs:['z01'], t:0},
- {id:'garden',f:0,r:[-40,66,80,118],name:'Back garden',floor:C.grass,out:true,
-  desc:'Big lawn with curved brick paths, brick terraces and tall redwoods. Listing: owner pays yard service.', imgs:['z02','v184','v186'], t:180},
- {id:'side',f:0,r:[66,-35,76,62],name:'Driveway / side yard',floor:C.gravel,out:true,
-  desc:'Off-street parking and a stepping-stone side path. Listing mentions a Tesla charger on site. Which side the driveway is on is an estimate.', imgs:['v174','v178'], t:166},
-];
-const YARD = ['front','garden','side'];
-const rectsOf = rm => [rm.r, ...(rm.more || [])];
-// openings: [floor, 'h' (wall at z=const) | 'v' (wall at x=const), at, center, width, type]
-const OPEN = [
- // ground: doors and openings
- [0,'h',15.4,24.4,3.2,'front'], [0,'h',15.4,22.05,1.4,'lite'], [0,'h',15.4,26.75,1.4,'lite'], [0,'h',20.6,24.4,5,'open'], [0,'v',20.7,18,2.2,'door'], [0,'v',17.7,12.5,2.8,'door'], [0,'v',17.7,23.5,2.8,'door'],
- [0,'v',17.7,33,5,'open'], [0,'h',27.5,12.4,2.6,'door'], [0,'h',10.8,2.7,2.6,'door'], [0,'v',14.2,3.4,2.2,'door'], [0,'v',14.2,7.3,2.2,'door'],
- [0,'h',39.7,15.5,3.4,'open'], [0,'h',39.7,3,3.4,'open'], [0,'v',0,37.8,3,'door'], [0,'h',52.1,12.45,10.5,'gap'], [0,'h',58.5,13.5,3,'door'],
- [0,'v',17.7,43.3,2.6,'door'], [0,'v',24.4,43.3,2.6,'door'], [0,'h',41.1,39.8,3,'door'], [0,'h',57.7,34.4,4.5,'french'],
- [0,'v',44.9,40,2.2,'open'], [0,'v',51.8,36.4,2.4,'door'], [0,'h',31.6,46.6,2.8,'door'], [0,'h',41.1,46.9,2.8,'door'],
- [0,'h',51.8,51.8,4.5,'french'], [0,'h',31.6,56.6,7,'open'], [0,'v',58.4,43.3,2.4,'door'], [0,'v',49.1,39.6,2.2,'door'], [0,'v',24.4,53,3,'win'],
- // ground: windows
- [0,'h',0,7,4,'win'], [0,'v',0,2.6,2.4,'win'], [0,'v',0,6.8,2.4,'win'],
- [0,'v',0,12.5,3,'win'], [0,'v',0,17.5,3,'win'], [0,'v',0,22.5,3,'win'], [0,'v',0,31,3,'win'], [0,'v',0,34.5,2.4,'win'], [0,'v',0,46,4,'win'],
- [0,'h',20.6,32,4,'win'], [0,'h',20.6,37,3,'win'], [0,'h',20.6,41.5,3,'win'],
- [0,'h',16.5,53,4,'win'], [0,'v',61.4,21,3,'win'], [0,'v',61.4,26.5,3,'win'], [0,'v',61.4,37.5,2.4,'win'], [0,'v',61.4,48,3,'win'],
- [0,'h',57.7,27.5,3,'win'], [0,'h',57.7,41.5,3,'win'], [0,'v',44.9,54.5,2.6,'win'], [0,'h',58.5,9.5,2.6,'win'], [0,'h',52.1,3.5,3,'win'],
- // upstairs
- [1,'h',33.5,40.6,3.2,'french'], [1,'v',44.9,31.8,2.6,'door'], [1,'v',38.3,29.4,2.6,'door'], [1,'v',38.3,23.5,2.4,'door'],
- [1,'h',20.3,22.75,10.7,'gap'], [1,'v',31.5,30.25,6.5,'gap'], [1,'h',20.3,30,2.4,'win'], [1,'h',20.3,35,2.4,'win'], [1,'h',20.3,42.6,2.4,'win'], [1,'h',28.3,57.5,2.2,'door'], [1,'h',28.6,21,2.2,'door'], [1,'h',19.1,21,2.2,'door'], [1,'h',16,26.3,2.2,'door'],
- [1,'h',12.5,26.6,3.6,'win'], [1,'h',16.9,53,3.6,'win'],
- [1,'v',17.4,23.5,2.6,'win'], [1,'v',61.4,21,3,'win'], [1,'v',61.4,25.5,3,'win'], [1,'h',33.5,27,3,'win'], [1,'h',33.5,50,3,'win'],
-];
-
-// ---------- scene ----------
-const app = document.getElementById('app');
-const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-app.appendChild(renderer.domElement);
-const css = new CSS2DRenderer();
-css.setSize(innerWidth, innerHeight);
-Object.assign(css.domElement.style, {position:'fixed', inset:'0', pointerEvents:'none'});
-app.appendChild(css.domElement);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#DCE3D5');
-scene.fog = new THREE.Fog('#DCE3D5', 260, 520);
-const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, 0.3, 1200);
-const orbit = new OrbitControls(camera, renderer.domElement);
-orbit.enableDamping = true; orbit.maxPolarAngle = Math.PI*0.49; orbit.minDistance = 15; orbit.maxDistance = 380;
-const HOME = {pos:new THREE.Vector3(-58, 100, -96), tgt:new THREE.Vector3(30, 4, 30)};
-camera.position.copy(HOME.pos); orbit.target.copy(HOME.tgt);
-
-scene.add(new THREE.HemisphereLight('#FFFFFF', '#8FA07F', 1.1));
-const sun = new THREE.DirectionalLight('#FFF6E8', 1.9);
-sun.position.set(-60, 120, -50); sun.castShadow = true;
-Object.assign(sun.shadow.camera, {left:-110, right:110, top:110, bottom:-110, near:10, far:400});
-sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.3;
-sun.target.position.set(30, 0, 30); scene.add(sun, sun.target);
-
-const root = new THREE.Group(); root.name = '604 Tennyson Ave'; scene.add(root);
-const G = { f0:new THREE.Group(), f1:new THREE.Group(), fb:new THREE.Group(), roof:new THREE.Group(), garden:new THREE.Group(), furn0:new THREE.Group(), furn1:new THREE.Group() };
-G.f0.name='Main level'; G.f1.name='Upper level'; G.fb.name='Basement'; G.roof.name='Roof'; G.garden.name='Garden'; G.furn0.name='Sample furniture main'; G.furn1.name='Sample furniture upper';
-root.add(G.f0, G.f1, G.fb, G.roof, G.garden); G.f0.add(G.furn0); G.f1.add(G.furn1);
-[G.f0, G.f1, G.fb, G.roof].forEach(g => g.scale.set(KX, 1, KZ));
-G.furn0.scale.set(1/KX, 1, 1/KZ); G.furn1.scale.set(1/KX, 1, 1/KZ); // furniture keeps its true size
-const groupOf = rm => YARD.includes(rm.id) ? G.garden : rm.f === 1 ? G.f1 : rm.f === -1 ? G.fb : G.f0;
-
-const matCache = {};
-const mat = (c, o={}) => { const k = c + JSON.stringify(o); return matCache[k] ||= new THREE.MeshStandardMaterial({color:c, roughness:.85, metalness:0, ...o}); };
-const glassMat = new THREE.MeshStandardMaterial({color:'#BFD8E0', transparent:true, opacity:.32, roughness:.1, depthWrite:false});
-const boxGeo = new THREE.BoxGeometry(1,1,1);
-function box(parent, x0, z0, x1, z1, y0, y1, color, opts={}) {
-  const m = new THREE.Mesh(boxGeo, opts.material || mat(color));
-  m.scale.set(Math.abs(x1-x0)||0.01, Math.abs(y1-y0)||0.01, Math.abs(z1-z0)||0.01);
-  m.position.set((x0+x1)/2, (y0+y1)/2, (z0+z1)/2);
-  m.castShadow = opts.cast !== false; m.receiveShadow = true;
-  if (opts.name) m.name = opts.name;
-  parent.add(m); return m;
-}
-
-// ---------- walls ----------
-const T = 0.35;
-function spec(type, H) {
-  if (type === 'win') return {sill:3, head:Math.min(6.8, H-0.4), glass:true};
-  if (type === 'french') return {sill:0, head:Math.min(7.4, H-0.3), glass:true};
-  if (type === 'lite') return {sill:0.4, head:Math.min(7, H-0.3), glass:true};
-  if (type === 'open') return {sill:0, head:Math.min(7.6, H-0.3)};
-  return {sill:0, head:Math.min(7, H-0.3)};
-}
-const SIDING = '#EEEDE6', fmCache = {};
-const faceMats = (color, idx) => fmCache[color+idx] ||= Array.from({length:6}, (_, i) => mat(i === idx ? SIDING : color));
-const indoor = (f, x, z) => ROOMS.some(r => r.f === f && !r.out && rectsOf(r).some(q => x > q[0] && x < q[2] && z > q[1] && z < q[3]));
-function wallLine(parent, f, kind, at, a0, a1, inset, color) {
-  const dir = inset > 0 ? -1 : 1, faceIdx = kind === 'h' ? (dir > 0 ? 4 : 5) : (dir > 0 ? 0 : 1);
-  const y0 = FY[f], hfn = HFN[f];
-  const ops = OPEN.filter(o => o[0]===f && o[1]===kind && Math.abs(o[2]-at) < 0.01 && o[3]+o[4]/2 > a0 && o[3]-o[4]/2 < a1).map(o => ({c:o[3], w:o[4], type:o[5]}));
-  const pts = new Set([a0, a1]);
-  ops.forEach(o => { pts.add(Math.max(a0, o.c-o.w/2)); pts.add(Math.min(a1, o.c+o.w/2)); });
-  if (f === 1) for (let v = Math.ceil(a0); v < a1; v++) pts.add(v);
-  const arr = [...pts].sort((p,q) => p-q);
-  const pos = at + inset;
-  for (let i = 0; i < arr.length-1; i++) {
-    const s = arr[i], e = arr[i+1]; if (e - s < 0.02) continue;
-    const m = (s+e)/2, H = kind === 'h' ? hfn(at, m) : hfn(m, at);
-    const o = ops.find(o => m > o.c-o.w/2 && m < o.c+o.w/2);
-    if (o && o.type === 'gap') continue;
-    const ext = kind === 'h' ? !indoor(f, m, at + dir*0.5) : !indoor(f, at + dir*0.5, m);
-    const put = (b, t, material) => { material = material || (ext ? faceMats(color, faceIdx) : undefined); return kind === 'h'
-      ? box(parent, s, pos-T/2, e, pos+T/2, y0+b, y0+t, color, {material})
-      : box(parent, pos-T/2, s, pos+T/2, e, y0+b, y0+t, color, {material}); };
-    if (!o) { put(0, H); continue; }
-    const sp = spec(o.type, H);
-    if (sp.sill > 0) put(0, sp.sill);
-    if (H > sp.head) put(sp.head, H);
-    if (sp.glass) { const g = put(sp.sill, sp.head, glassMat); g.castShadow = false; g.scale[kind==='h'?'z':'x'] = 0.08; }
-    if (o.type === 'front' && Math.abs(s - (o.c-o.w/2)) < 0.01) {
-      if (kind === 'h') box(parent, s+0.1, at+0.1, s+0.27, at+o.w*0.85, y0, y0+7, '#A3302A', {name:'Front door'});
-      else box(parent, at-0.22, s+0.1, at-0.05, s+o.w*0.9, y0, y0+7, '#A3302A', {name:'Front door'});
-    }
-  }
-}
-const floorMeshes = [];
-const labels = [];
-function holeRects(r, h) {
-  return [[r[0],r[1],h[0],r[3]], [h[2],r[1],r[2],r[3]], [h[0],r[1],h[2],h[1]], [h[0],h[3],h[2],r[3]]];
-}
-function buildRoom(rm) {
-  const grp = groupOf(rm), y = FY[rm.f];
-  const fr = rectsOf(rm).flatMap((q, i) => i === 0 && rm.hole ? holeRects(q, rm.hole) : [q]);
-  rm.meshes = fr.map(r => {
-    const th = rm.out ? (rm.f === 1 ? 0.25 : 0.12) : (rm.f === 1 ? 0.9 : 0.3);
-    const lift = rm.out && rm.f === 0 ? -0.15 : rm.mini ? 0.02 : 0;
-    const m = box(grp, r[0], r[1], r[2], r[3], y-th+lift, y+lift, rm.floor, {material: new THREE.MeshStandardMaterial({color:rm.floor, roughness:.8}), cast:false, name:rm.name+' floor'});
-    m.userData.room = rm; floorMeshes.push(m); return m;
-  });
-  if (!rm.out) {
-    const wc = rm.wall || C.wall;
-    rectsOf(rm).forEach(([x0,z0,x1,z1]) => {
-      wallLine(grp, rm.f, 'h', z0, x0, x1, T/2, wc);
-      wallLine(grp, rm.f, 'h', z1, x0, x1, -T/2, wc);
-      wallLine(grp, rm.f, 'v', x0, z0, z1, T/2, wc);
-      wallLine(grp, rm.f, 'v', x1, z0, z1, -T/2, wc);
-    });
-  }
-  const div = document.createElement('div');
-  div.className = 'lbl' + (rm.out ? ' out' : '') + (rm.mini ? ' mini' : ''); div.textContent = rm.name;
-  const lbl = new CSS2DObject(div);
-  const [cx, cz] = rm.lbl || [(rm.r[0]+rm.r[2])/2, (rm.r[1]+rm.r[3])/2];
-  lbl.position.set(cx, y + (rm.out ? 1 : 1.2), cz);
-  grp.add(lbl); labels.push(lbl); rm.label = div; rm.lblObj = lbl;
-}
-ROOMS.filter(r => !YARD.includes(r.id)).forEach(buildRoom);
-
-// ---------- fixtures ----------
-const F0 = G.f0, F1 = G.f1, FB = G.fb, W = '#FAFAF7';
-// main stair: 14 steps on the east side of the living room, rising toward the back (z 20.6 -> 30.8)
-const SD = (30.8-20.6)/14;
-for (let i = 0; i < 14; i++) box(F0, 41, 20.6+i*SD, 44.5, 20.6+(i+1)*SD, 0, (i+1)*10/14, i%2 ? '#9C6033' : '#A9683A', {name:'Stair'});
-for (let i = 0; i < 14; i++) box(F0, 40.85, 20.6+i*SD, 41.0, 20.6+(i+1)*SD, (i+1)*10/14, (i+1)*10/14+3, '#7A4A2A');
-box(F1, 40.75, 20.6, 40.9, 30.8, 10, 13, '#7A4A2A', {name:'Stair rail'});
-// basement stair: 10 steps behind the main stair, going down toward the front (z 38.9 -> 31.6)
-const BD = (38.9-31.6)/10;
-for (let i = 0; i < 10; i++) box(FB, 41, 38.9-(i+1)*BD, 44.5, 38.9-i*BD, -8, -(i+1)*0.8, i%2 ? '#8F8A80' : '#9C978C', {name:'Basement stair'});
-box(F0, 40.75, 31.6, 40.9, 38.9, 0, 3, '#7A4A2A', {name:'Stair rail'});
-box(F0, 40.9, 31.6, 44.6, 38.9, -0.29, -0.26, '#3A3631', {name:'Stairwell (down to basement)', cast:false});
-// living room fireplace (back wall) and den fireplace (wall shared with the entry)
-box(F0, 29.1, 39.4, 33.5, 40.95, 0, 4.6, '#F0EDE6', {name:'Fireplace'}); box(F0, 30.3, 39.3, 32.3, 39.45, 0.2, 3, '#2A2725');
-box(F0, 15.7, 16.4, 17.55, 20.4, 0, 5.2, '#8D8A82', {name:'Stone fireplace'}); box(F0, 15.55, 17.5, 15.72, 19.3, 0.2, 2.8, '#2A2725');
-// den built-ins along the dining room wall
-[[13.2,16.9],[4.9,10.9]].forEach(([a,b]) => { box(F0, a, 26.4, b, 27.3, 0, 7.2, '#5A2F1A', {name:'Built-in shelves'});
-  for (let k = 1; k < 5; k++) box(F0, a, 26.2, b, 26.45, k*1.6, k*1.6+0.12, '#4F2916'); });
-// kitchen: counter with sink on the east wall, stove in the nook, back counter, peninsula
-box(F0, 15.4, 44.5, 17.5, 58.2, 0, 2.9, '#9C6A3A', {name:'Counter'}); box(F0, 15.3, 44.5, 17.55, 58.2, 2.9, 3.1, '#ECEAE3');
-box(F0, 7.4, 56.2, 10.6, 58.3, 0, 2.9, '#9C6A3A', {name:'Stove'}); box(F0, 7.4, 56.2, 10.6, 58.3, 2.9, 3.1, '#3A3A3A');
-box(F0, 0.2, 49.8, 7.2, 51.9, 0, 2.9, '#9C6A3A', {name:'Counter'}); box(F0, 0.2, 49.7, 7.2, 51.9, 2.9, 3.1, '#ECEAE3');
-box(F0, 6, 40, 13.2, 41.8, 0, 2.9, '#9C6A3A', {name:'Peninsula'}); box(F0, 5.9, 39.9, 13.3, 41.9, 2.9, 3.1, '#ECEAE3');
-// laundry
-box(F0, 18.1, 46.3, 20.8, 49, 0, 3, W, {name:'Washer'}); box(F0, 21, 46.3, 23.7, 49, 0, 3, W, {name:'Dryer'});
-// half bath
-box(F0, 15.9, 2.4, 17.5, 4.2, 0, 1.4, W, {name:'Toilet'}); box(F0, 16.9, 0.4, 17.5, 2, 2.4, 3, W, {name:'Wall sink'});
-// main-level full bath
-box(F0, 52.1, 38.7, 59, 40.9, 0, 1.8, W, {name:'Tub'});
-box(F0, 59.6, 36.6, 61.2, 38.3, 0, 1.4, W, {name:'Toilet'}); box(F0, 60.6, 36.8, 61.2, 38.1, 1.4, 2.8, W);
-box(F0, 54, 34.4, 55.6, 35.1, 0, 2.9, W, {name:'Pedestal sink'});
-// upstairs bath
-box(F1, 31.8, 20.6, 36.8, 22.8, 10, 11.7, W, {name:'Tub'}); box(F1, 36.4, 24.8, 38, 26.6, 10, 11.4, W, {name:'Toilet'}); box(F1, 31.9, 24.4, 32.5, 26, 12.4, 13.2, W, {name:'Wall sink'});
-// roof terrace: railing and the deck structure on the family room roof
-const rail = '#F4F2EC';
-box(F1, 24.4, 54.6, 44.9, 54.8, 10, 13.2, rail); box(F1, 24.4, 33.5, 24.6, 54.8, 10, 13.2, rail); box(F1, 44.7, 33.5, 44.9, 54.8, 10, 13.2, rail);
-box(F1, 24.4, 33.5, 44.9, 54.8, 9, 9.75, '#E7E5DE', {name:'Terrace structure'});
-// basement: a few posts
-[[15,35],[25,35],[35,35]].forEach(([x,z]) => box(FB, x-0.3, z-0.3, x+0.3, z+0.3, -8, -0.3, '#8A8478', {name:'Post'}));
-
-// ---------- roof ----------
-const roofMat = mat('#5D615E'), endMat = mat('#F1F0EA', {side:THREE.DoubleSide});
-const RY = z => FY[1] + KNEE + PITCH*Math.min(z - EAVE_F, EAVE_B - z) + 0.35; // centre line of the upper roof slab
-function slab(x0, y0, x1, y1, z0, z1, material) { // ridge runs along z
-  const dx = x1-x0, dy = y1-y0, len = Math.hypot(dx, dy);
-  const m = new THREE.Mesh(boxGeo, material || roofMat);
-  m.scale.set(len, 0.45, z1-z0); m.position.set((x0+x1)/2, (y0+y1)/2, (z0+z1)/2);
-  m.rotation.z = Math.atan2(dy, dx); m.castShadow = true; m.receiveShadow = true; G.roof.add(m); return m;
-}
-function slabZ(x0, x1, z0, z1, material, lift = 0, th = 0.45, ry = RY) { // ridge runs along x
-  const y0 = ry(z0) + lift, y1 = ry(z1) + lift, dz = z1-z0, dy = y1-y0, len = Math.hypot(dz, dy);
-  const m = new THREE.Mesh(boxGeo, material || roofMat);
-  m.scale.set(x1-x0, th, len); m.position.set((x0+x1)/2, (y0+y1)/2, (z0+z1)/2);
-  m.rotation.x = -Math.atan2(dy, dz); m.castShadow = true; m.receiveShadow = true; G.roof.add(m); return m;
-}
-// upper level: gable roof, ridge parallel to Tennyson, three front dormers
-const XL = 16.8, XR = 62;
-const frontEave = x => x > 44.9 ? 15.9 : x > 28.1 ? 19.4 : 11.5;
-const DORM_BACK = 19.2;
-const cuts = [XL, ...DORMERS.flatMap(([c]) => [c-3, c+3]), 28.1, 44.9, XR].sort((a,b) => a-b);
-for (let i = 0; i < cuts.length-1; i++) {
-  const a = cuts[i], b = cuts[i+1], m = (a+b)/2; if (b - a < 0.05) continue;
-  const d = DORMERS.find(([c]) => Math.abs(m - c) < 3);
-  if (d) { if (d[1] - frontEave(m) > 0.5) slabZ(a, b, frontEave(m), d[1]); slabZ(a, b, DORM_BACK, RIDGE_Z); }
-  else slabZ(a, b, frontEave(m), RIDGE_Z);
-}
-box(G.roof, 28.1, 20.15, 44.9, 20.45, 18.4, RY(20.3)-0.15, '#EEEDE6', {name:'Upper front wall'});
-slabZ(XL, 37.8, RIDGE_Z, EAVE_B+1); slabZ(45.4, XR, RIDGE_Z, EAVE_B+1); slabZ(37.8, 45.4, RIDGE_Z, 26);
-DORMERS.forEach(([c, zf]) => {
-  box(G.roof, c-3.25, zf, c-2.95, DORM_BACK, 13, 17.5, '#EEEDE6'); box(G.roof, c+2.95, zf, c+3.25, DORM_BACK, 13, 17.5, '#EEEDE6');
-  slab(c-3.8, 17.3, c, 19.4, zf-0.6, DORM_BACK + 0.4); slab(c, 19.4, c+3.8, 17.3, zf-0.6, DORM_BACK + 0.4);
-  const s = new THREE.Shape(); s.moveTo(c-3.2, 17.4); s.lineTo(c+3.2, 17.4); s.lineTo(c, 19.2); s.lineTo(c-3.2, 17.4);
-  const g = new THREE.Mesh(new THREE.ShapeGeometry(s), endMat); g.position.z = zf - 0.02; G.roof.add(g);
-});
-// shed dormer over the terrace door
-slabZ(37.8, 45.4, 25.6, 34.1, roofMat, 0, 0.45, z => 20 - (z-25.6)*0.2);
-[[25.6,30,19.3],[30,33.5,18.5]].forEach(([a,b,t]) => { box(G.roof, 38.0, a, 38.3, b, 10, t, '#EEEDE6'); box(G.roof, 44.9, a, 45.2, b, 10, t, '#EEEDE6'); });
-// gable ends (drawn in z/y, turned to face along x)
-const gable = (x, pts) => { const s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(p => s.lineTo(p[0], p[1]));
-  const g = new THREE.Mesh(new THREE.ShapeGeometry(s), endMat); g.rotation.y = -Math.PI/2; g.position.x = x; G.roof.add(g); };
-const top = z => FY[1] + KNEE + PITCH*Math.min(z - EAVE_F, EAVE_B - z);
-gable(17.38, [[12.5, 10], [12.5, top(12.5)], [RIDGE_Z, top(RIDGE_Z)], [33.5, top(33.5)], [33.5, 10]]);
-gable(61.42, [[16.9, 10], [16.9, top(16.9)], [RIDGE_Z, top(RIDGE_Z)], [33.5, top(33.5)], [33.5, 10]]);
-// front-facing gable over the den wing
-slab(-1, 8.6, 9.2, 19.3, -1.2, 22); slab(9.2, 19.3, 18.2, 10.3, -1.2, 22);
-{ const s = new THREE.Shape(); s.moveTo(0, 9); s.lineTo(17.7, 9); s.lineTo(9.2, 18.5); s.lineTo(0, 9);
-  const g = new THREE.Mesh(new THREE.ShapeGeometry(s), endMat); g.position.z = -0.02; G.roof.add(g);
-  box(G.roof, 7.4, -0.15, 11, 0.05, 11.5, 14.5, '#BFD8E0', {material:glassMat}); }
-// low roofs over the one-story parts
-const low = (x0, z0, x1, z1, name) => box(G.roof, x0, z0, x1, z1, 9.1, 9.6, '#6A6E6A', {name});
-low(-0.6, 22, 17.7, 52.7, 'Kitchen and dining roof'); low(7.2, 52.1, 18.3, 59.1, 'Nook roof');
-low(17.7, 33.5, 24.4, 49.8, 'Laundry roof'); low(24.4, 54.8, 45.5, 58.3, 'Family room roof');
-low(44.9, 33.5, 62, 52.4, 'Bedroom wing roof'); low(17.4, 8.9, 28.4, 12.5, 'Entry roof');
-slabZ(4.5, 8, 41.5, 45, glassMat, 9.65, 0.12, () => 0); slabZ(10.5, 14, 41.5, 45, glassMat, 9.65, 0.12, () => 0);
-box(G.roof, 15.8, 16.6, 17.4, 20, 9.6, 22, '#8C5A46', {name:'Chimney'});
-// porch posts and steps
-[[27.8,9.8]].forEach(([x,z]) => box(F0, x-0.3, z-0.3, x+0.3, z+0.3, 0, 9.1, '#2F5D50', {name:'Porch post'}));
-box(F0, 19.4, 6.6, 27.6, 9.5, -0.6, -0.15, C.brick, {name:'Porch steps'}); box(F0, 19.4, 8, 27.6, 9.5, -0.15, 0, C.brick);
-G.roof.visible = false;
-
-// ---------- garden ----------
-const GD = G.garden;
-box(GD, -42, -35, 80, 118, -0.6, -0.3, C.grass, {cast:false, name:'Lot'});
-box(GD, -70, -62, 120, -41, -0.65, -0.55, '#8F918C', {cast:false, name:'Tennyson Ave'});
-box(GD, -70, -41, 120, -35, -0.5, -0.3, C.concrete, {cast:false, name:'Sidewalk'});
-box(GD, -70, -41, -50, 130, -0.64, -0.56, '#8F918C', {cast:false, name:'Webster St'});
-box(GD, -50, -35, -44, 130, -0.5, -0.3, C.concrete, {cast:false, name:'Sidewalk'});
-box(GD, 20.7, -35, 24.7, 6.3, -0.32, -0.2, C.concrete, {cast:false, name:'Front walk'});
-box(GD, 66, -35, 76, 62, -0.32, -0.22, C.gravel, {cast:false, name:'Driveway'});
-box(GD, 72, 52, 72.8, 53, -0.3, 4.5, '#E5E3DD', {name:'EV charger'});
-for (let x = -42; x < 66; x += 0.7) if (x < 20.2 || x > 25.2) box(GD, x, -35.2, x+0.28, -35, -0.3, 3.2, '#F4F3EE', {cast:false});
-box(GD, -42, -35.3, 66, -35.1, 1.9, 2.2, '#F4F3EE', {cast:false});
-for (let k = 0; k < 3; k++) box(GD, -10, 98+k*2.6, 44, 118, -0.3, 0.6*(k+1)-0.3, k===2 ? C.grass2 : C.brick, {cast:false, name:'Terrace'});
-const path = (p, w) => { for (let t = 0; t < 1; t += 0.02) {
-  const b = (a,i,t) => (1-t)**3*a[0][i] + 3*(1-t)**2*t*a[1][i] + 3*(1-t)*t*t*a[2][i] + t**3*a[3][i];
-  const x = b(p,0,t), z = b(p,1,t), t2 = Math.min(1, t+0.02), x2 = b(p,0,t2), z2 = b(p,1,t2), m = new THREE.Mesh(boxGeo, mat(C.brick));
-  m.scale.set(w, 0.12, Math.hypot(x2-x, z2-z)+0.4); m.position.set(x, -0.24, z); m.rotation.y = Math.atan2(x2-x, z2-z); m.receiveShadow = true; GD.add(m); } };
-path([[32,59.3],[32,72],[30,80],[30,98]], 3.2); path([[47,54.4],[49,72],[24,84],[20,98]], 2.6);
-// pergola behind the kitchen
-const PG = '#6B5847';
-[-4.3, 0.9, 6.1].forEach(x => [50.5, 56.5, 62.3].forEach(z => box(GD, x-0.3, z-0.3, x+0.3, z+0.3, 0, 8.6, PG, {name:'Pergola post'})));
-[-4.3, 0.9, 6.1].forEach(x => box(GD, x-0.25, 50.1, x+0.25, 62.7, 8.6, 9.3, PG));
-for (let z = 50.3; z <= 62.6; z += 1.6) box(GD, -4.65, z-0.12, 6.5, z+0.12, 9.3, 9.6, PG);
-const leaf = (x, y, z, r, c) => { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), mat(c, {flatShading:true})); s.position.set(x, y, z); s.castShadow = true; GD.add(s); };
-[[-2,10,52,2],[3.7,10.2,58,2.4],[-3,9.8,60,1.8],[4.6,10,51.5,2.1]].forEach(([x,y,z,r]) => leaf(x,y,z,r,'#7B6A9A'));
-const tree = (x, z, h, kind) => {
-  box(GD, x-0.6, z-0.6, x+0.6, z+0.6, 0, h*0.35, '#5B4334', {name:'Trunk'});
-  if (kind === 'redwood') { const c = new THREE.Mesh(new THREE.ConeGeometry(h*0.17, h*0.8, 9), mat('#3E5B3A', {flatShading:true})); c.position.set(x, h*0.58, z); c.castShadow = true; GD.add(c); }
-  else { leaf(x, h*0.62, z, h*0.28, kind === 'maple' ? '#B8643A' : '#6E8F4E'); leaf(x+h*0.12, h*0.5, z-h*0.08, h*0.2, kind === 'maple' ? '#C9873F' : '#7E9C58'); }
-};
-tree(-16,104,70,'redwood'); tree(-4,112,62,'redwood'); tree(56,110,66,'redwood'); tree(78,-26,60,'redwood');
-tree(-14,-22,18,'maple'); tree(48,-18,24,'oak'); tree(-24,64,26,'oak'); tree(72,86,30,'oak'); tree(12,-16,14,'maple'); tree(-26,20,34,'oak');
-[[-4,-6],[-6,4],[33,17.5],[39,17.5],[52,8],[-6,24],[64,26]].forEach(([x,z]) => leaf(x, 1.6, z, 2.2, '#5F7F45'));
-ROOMS.filter(r => YARD.includes(r.id)).forEach(rm => {
-  const [x0,z0,x1,z1] = rm.r;
-  const m = box(GD, x0, z0, x1, z1, -0.31, -0.29, rm.floor, {material:new THREE.MeshStandardMaterial({color:rm.floor, transparent:true, opacity:0}), cast:false, name:rm.name});
-  m.userData.room = rm; m.userData.invisible = true; floorMeshes.push(m); rm.meshes = [m];
-  const div = document.createElement('div'); div.className = 'lbl out'; div.textContent = rm.name;
-  const lbl = new CSS2DObject(div); lbl.position.set(rm.id==='front'? 30 : rm.id==='side' ? 71 : 24, 0.5, rm.id==='front' ? -22 : rm.id==='side' ? 10 : 84); GD.add(lbl); labels.push(lbl); rm.label = div; rm.lblObj = lbl;
-});
-{ const st = (t, x, z) => { const d = document.createElement('div'); d.className = 'lbl out'; d.textContent = t; const l = new CSS2DObject(d); l.position.set(x, 0, z); GD.add(l); labels.push(l); };
-  st('Tennyson Ave', 10, -51); st('Webster St', -60, 40); }
-
-// ---------- sample furniture ----------
-const fb = (p, x0, z0, x1, z1, y0, y1, c, o) => { const cx = (x0+x1)/2*KX, cz = (z0+z1)/2*KZ, hx = (x1-x0)/2, hz = (z1-z0)/2; return box(p, cx-hx, cz-hz, cx+hx, cz+hz, y0, y1, c, o); };
-const FU = G.furn0, FV = G.furn1, fab = '#7D8A78', wood = '#5C4A3A', dark = '#3C3A36', bed = '#E7E3D8';
-fb(FU, 22, 24, 36, 36, 0.01, 0.06, '#C9C2B0', {cast:false}); fb(FU, 24.5, 23.6, 33.5, 26.2, 0, 2.6, fab, {name:'Sofa'}); fb(FU, 24.5, 33.4, 33.5, 36, 0, 2.6, fab, {name:'Sofa'}); fb(FU, 27, 28.9, 31, 30.9, 0, 1.4, wood);
-fb(FU, 3.5, 31, 14, 36, 2.3, 2.5, dark, {name:'Meeting table'}); fb(FU, 4, 31.5, 13.5, 35.5, 0, 2.3, dark);
-[[5,29.9],[8.75,29.9],[12.5,29.9],[5,37.1],[8.75,37.1],[12.5,37.1]].forEach(([x,z]) => fb(FU, x-0.8, z-0.8, x+0.8, z+0.8, 0, 3, '#2F3B33', {name:'Chair'}));
-[[2,11.5],[9.5,11.5],[2,19],[9.5,19]].forEach(([x,z]) => { fb(FU, x, z, x+5, z+2.5, 0, 2.5, '#D9D4C7', {name:'Desk'}); fb(FU, x+1.8, z+2.8, x+3.2, z+4.2, 0, 3.2, '#2F3B33'); });
-fb(FU, 3, 1.5, 9, 4, 0, 2.5, '#D9D4C7', {name:'Desk'});
-fb(FU, 52, 44.5, 57.5, 51.2, 0, 2, bed, {name:'Bed'}); fb(FU, 50, 22, 55.5, 28.7, 0, 2, bed, {name:'Bed'});
-fb(FU, 27, 46, 40, 52, 0, 2.6, fab, {name:'Sectional'});
-fb(FV, 50, 20.5, 55.5, 27.2, 10, 12, bed, {name:'Bed'}); fb(FV, 21.5, 23.5, 28, 29.5, 10, 12, bed, {name:'Bed'});
-fb(FV, 28, 40, 34, 46, 12.4, 12.6, wood, {name:'Terrace table'}); fb(FV, 28.5, 40.5, 33.5, 45.5, 10, 12.4, wood);
-G.furn0.visible = G.furn1.visible = false;
-
-// ---------- ui: rooms list ----------
-const roomsEl = document.getElementById('rooms');
-const area = r => Math.round(rectsOf(r).reduce((s, q) => s + ((q[2]-q[0])*KX - T)*((q[3]-q[1])*KZ - T), 0) - (r.hole ? (r.hole[2]-r.hole[0])*KX*(r.hole[3]-r.hole[1])*KZ : 0));
-const FT = 0.3048, m1 = ft => (ft*FT).toFixed(2), m2 = sqft => (sqft*FT*FT).toFixed(1);
-const dimsFt = rm => rm.dims ? rm.dims.split(' x ').map(Number) : [(rm.r[2]-rm.r[0])*KX - T, (rm.r[3]-rm.r[1])*KZ - T].map(v => Math.round(v*2)/2);
-const sqftOf = rm => rm.dims ? dimsFt(rm)[0]*dimsFt(rm)[1] : area(rm);
-[['Main level', r => r.f===0 && !r.out], ['Upper level', r => r.f===1 && !r.out], ['Basement', r => r.f===-1], ['Outside', r => r.out]].forEach(([h, fn]) => {
-  const sec = document.createElement('div'); sec.innerHTML = `<h2>${h}</h2><ul></ul>`;
-  ROOMS.filter(r => fn(r) && !r.mini).forEach(rm => { const li = document.createElement('li'); const b = document.createElement('button');
-    b.innerHTML = `${rm.name}<span>${rm.out && !rm.dims ? '' : (rm.dims ? '' : '~') + m2(sqftOf(rm)) + ' m²'}</span>`; b.onclick = () => select(rm, true); rm.btn = b; li.appendChild(b); sec.querySelector('ul').appendChild(li); });
-  roomsEl.appendChild(sec);
-});
-
-// ---------- selection + panel ----------
-const panel = document.getElementById('panel');
-let selected = null;
-const SEL = new THREE.Color('#A3302A');
-const LEVEL = {'-1':'Basement', 0:'Main level', 1:'Upper level'};
-function select(rm, fly) {
-  if (selected) { selected.meshes.forEach(m => { m.material.color.set(selected.floor); if (m.userData.invisible) m.material.opacity = 0; }); selected.label.classList.remove('sel'); selected.btn?.classList.remove('on'); }
-  selected = rm;
-  if (!rm) { panel.hidden = true; updateLabels(); return; }
-  rm.meshes.forEach(m => { m.material.color.set(rm.floor).lerp(SEL, 0.45); if (m.userData.invisible) m.material.opacity = 0.35; });
-  rm.label.classList.add('sel'); rm.btn?.classList.add('on'); updateLabels();
-  const [w, d] = dimsFt(rm);
-  panel.querySelector('.fl').textContent = (rm.out ? 'Outside' : LEVEL[rm.f]) + (rm.id === 'terrace' ? ' | upper level' : '');
-  panel.querySelector('h2').textContent = rm.name;
-  panel.querySelector('.size').textContent = rm.out && !rm.dims ? '' : (rm.dims ? 'Floor plan: ' : 'About ') + `${m1(w)} x ${m1(d)} m | ${m2(sqftOf(rm))} m² | ${w} x ${d} ft | ${Math.round(sqftOf(rm))} sq ft` + (rm.dims ? '' : ' (estimate, no size on the floor plan)');
-  panel.querySelector('.desc').textContent = rm.desc;
-  const idea = panel.querySelector('.idea'); idea.hidden = !rm.idea; idea.textContent = rm.idea ? 'Could work as: ' + rm.idea : '';
-  const wb = panel.querySelector('.watch'); wb.hidden = rm.t == null || !videoOK; wb.textContent = `Watch in the tour at ${fmt(rm.t || 0)}`; wb.onclick = () => playAt(rm.t);
-  const ph = panel.querySelector('.photos'); ph.innerHTML = '';
-  if (!rm.imgs.length) ph.innerHTML = '<p class="size">No clear shot of this space in the video or listing.</p>';
-  rm.imgs.forEach((n, i) => { const im = new Image(); im.src = img(n); im.alt = rm.name + ' photo'; im.loading = 'lazy'; if (n[0] === 'z' && i === 0) im.className = 'wide'; im.onclick = () => { lb.querySelector('img').src = im.src; lb.showModal(); }; ph.appendChild(im); });
-  panel.hidden = false;
-  if (fly) {
-    if (rm.f === -1) { if (view !== 'b' && view !== 'x') setView('b'); }
-    else if (YARD.includes(rm.id)) { if (view === 'b' || view === 'x') setView('all'); }
-    else if (rm.f === 0 && !rm.out) { if (view !== 'g' && view !== 'x') setView('g'); }
-    else if (rm.f === 0) { if (view === 'u' || view === 'b') setView('all'); }
-    else if (view === 'g' || view === 'b') setView(rm.out ? 'all' : 'u');
-    const [cx, cz] = rm.lbl || [(rm.r[0]+rm.r[2])/2, (rm.r[1]+rm.r[3])/2];
-    const yd = YARD.includes(rm.id);
-    flyTo(new THREE.Vector3(cx*(yd ? 1 : KX), groupOf(rm).position.y + (yd ? 0 : FY[rm.f]), cz*(yd ? 1 : KZ)), YARD.includes(rm.id) ? 130 : 78);
-  }
-}
-panel.querySelector('.x').onclick = () => { select(null); updateLabels(); };
-const lb = document.getElementById('lb'), vd = document.getElementById('vd'), video = vd.querySelector('video');
-let videoOK = false;
-if (window.VIDEO_SRC) { video.src = window.VIDEO_SRC; video.preload = 'metadata'; video.addEventListener('loadedmetadata', () => { videoOK = true; if (selected) select(selected); }); }
-function playAt(t) { vd.showModal(); video.currentTime = t; video.play().catch(() => {}); }
-vd.addEventListener('close', () => video.pause());
-
-let fly = null;
-function flyTo(target, dist) {
-  const dir = camera.position.clone().sub(orbit.target).normalize();
-  fly = {t0:performance.now(), p0:camera.position.clone(), q0:orbit.target.clone(), p1:target.clone().add(dir.multiplyScalar(dist)), q1:target.clone()};
-  if (fly.p1.y < target.y + dist*0.5) fly.p1.y = target.y + dist*0.6;
-}
-
-// ---------- views ----------
-let view = 'all'; const XOFF = 20;
-function setView(v) {
-  view = v;
-  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-  G.f0.visible = v === 'all' || v === 'x' || v === 'g';
-  G.f1.visible = v === 'all' || v === 'x' || v === 'u';
-  G.fb.visible = v === 'x' || v === 'b';
-  G.f1.position.y = v === 'x' ? XOFF : 0;
-  G.roof.position.y = v === 'x' ? XOFF*2 : 0;
-  G.fb.position.y = v === 'x' ? -12 : 0;
-  G.roof.visible = document.getElementById('tRoof').checked && (v === 'all' || v === 'x');
-  G.garden.visible = document.getElementById('tGarden').checked && v !== 'b' && v !== 'x';
-  updateLabels();
-}
-function shown(o) { while (o) { if (!o.visible) return false; o = o.parent; } return true; }
-function updateLabels() {
-  const on = document.getElementById('tLabels').checked, roof = G.roof.visible;
-  ROOMS.forEach(rm => { if (!rm.lblObj) return;
-    const covered = (view === 'all' && rm.f !== 1 && !rm.out) || (roof && !rm.out) || (rm.mini && view !== 'g' && view !== 'u');
-    rm.lblObj.visible = on && shown(rm.lblObj.parent) && (!covered || rm === selected); });
-}
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setView(b.dataset.view));
-document.getElementById('tRoof').onchange = () => setView(view);
-document.getElementById('tLabels').onchange = updateLabels;
-document.getElementById('tFurn').onchange = e => { G.furn0.visible = G.furn1.visible = e.target.checked; };
-document.getElementById('tGarden').onchange = () => setView(view);
-
-// ---------- picking ----------
-const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
-renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
-renderer.domElement.addEventListener('pointerup', e => {
-  if (walking || !down || Math.hypot(e.clientX-down[0], e.clientY-down[1]) > 5) return;
-  ptr.set(e.clientX/innerWidth*2-1, -e.clientY/innerHeight*2+1); ray.setFromCamera(ptr, camera);
-  const vis = floorMeshes.filter(shown);
-  const hit = ray.intersectObjects(vis, false)[0];
-  select(hit ? hit.object.userData.room : null, false);
-});
-
-// ---------- walk mode ----------
-const plc = new PointerLockControls(camera, document.body);
-let walking = false, walkFloor = 0, saved = null; const keys = {};
-const EYE = {'-1':-2.5, 0:5.5, 1:15.5};
-document.getElementById('walk').onclick = () => plc.lock();
-plc.addEventListener('lock', () => {
-  walking = true; saved = {p:camera.position.clone(), t:orbit.target.clone(), v:view};
-  orbit.enabled = false; setView('all'); G.roof.visible = false; walkFloor = 0;
-  camera.position.set(22.7, 5.5, -4); camera.lookAt(22.7, 5.5, 20);
-  document.getElementById('walkhint').hidden = false; document.getElementById('cross').hidden = false; select(null);
-});
-plc.addEventListener('unlock', () => {
-  walking = false; orbit.enabled = true; camera.position.copy(saved.p); orbit.target.copy(saved.t); setView(saved.v);
-  document.getElementById('walkhint').hidden = true; document.getElementById('cross').hidden = true;
-});
-addEventListener('keydown', e => { keys[e.code] = true; if (walking && e.code === 'KeyF') {
-  walkFloor = walkFloor === 0 ? 1 : walkFloor === 1 ? -1 : 0; G.fb.visible = walkFloor === -1;
-  if (walkFloor === 1) camera.position.set(36.8, 15.5, 29.9); else if (walkFloor === -1) camera.position.set(28, -2.5, 33); else camera.position.set(28, 5.5, 28.5); } });
-addEventListener('keyup', e => keys[e.code] = false);
-
-// ---------- export ----------
-async function exportGLB() {
-  G.f0.visible = G.f1.visible = G.fb.visible = G.roof.visible = true; G.f1.position.y = G.fb.position.y = G.roof.position.y = 0;
-  const hidden = []; floorMeshes.filter(m => m.userData.invisible).forEach(m => { hidden.push(m); m.parent.remove(m); });
-  labels.forEach(l => l.removeFromParent());
-  root.scale.setScalar(0.3048);
-  const buf = await new GLTFExporter().parseAsync(root, {binary:true, onlyVisible:true});
-  root.scale.setScalar(1);
-  hidden.forEach(m => GD.add(m)); labels.forEach(l => l.userData.parent.add(l));
-  setView(view);
-  return buf;
-}
-labels.forEach(l => l.userData.parent = l.parent);
-window.__exportGLB = exportGLB;
-document.getElementById('glb').onclick = async () => {
-  const buf = await exportGLB(); const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([buf], {type:'model/gltf-binary'})); a.download = '604-tennyson-ave.glb'; a.click();
-};
-setView('all');
-window.__api = {setView, select:id => select(ROOMS.find(r => r.id === id), true), camera, orbit, G, home:() => { camera.position.copy(HOME.pos); orbit.target.copy(HOME.tgt); }};
-
-// ---------- loop ----------
-const clock = new THREE.Clock();
-function loop() {
-  const dt = Math.min(clock.getDelta(), 0.05);
-  if (fly) { const k = Math.min(1, (performance.now()-fly.t0)/900), e = k<.5 ? 2*k*k : 1-(-2*k+2)**2/2;
-    camera.position.lerpVectors(fly.p0, fly.p1, e); orbit.target.lerpVectors(fly.q0, fly.q1, e); if (k >= 1) fly = null; }
-  if (walking) { const sp = 11*dt; if (keys.KeyW) plc.moveForward(sp); if (keys.KeyS) plc.moveForward(-sp); if (keys.KeyD) plc.moveRight(sp); if (keys.KeyA) plc.moveRight(-sp); camera.position.y = EYE[walkFloor]; }
-  else orbit.update();
-  renderer.render(scene, camera); css.render(scene, camera);
-  requestAnimationFrame(loop);
-}
-loop();
-addEventListener('resize', () => { camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); css.setSize(innerWidth, innerHeight); });
-window.__ready = true;
-</script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

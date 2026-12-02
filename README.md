@@ -4,6 +4,11 @@ Live: https://604-tennyson-3d-nine.vercel.app
 
 A browser 3D model of 604 Tennyson Ave, Palo Alto, CA 94301, on the corner of Tennyson Ave and Webster St. It has 5 bedrooms, 2.5 baths, about 3,078 sq ft and three levels (main, upper and an unfinished basement). Click a room to see its photos and jump to that spot in the house tour video. You can also walk through the house (F switches level), split the levels apart, view the basement on its own, show the roof and furniture, and download a .glb file.
 
+## Two versions
+
+- `index.html`: the textured version. It uses Alex's design from 604-tennyson-real.vercel.app (WebGPU renderer, textured materials, lap siding and shingles, real tree models, sky, time-of-day light, camera presets and the yard), with this repo's floor plan: rooms, doors, levels, basement, roof terrace, front door and sizes. Code is in `js/`, textures, trees and sky in `assets/`. Room data is in `js/data.js`.
+- `classic.html`: the simple version (plain Three.js, loads fast, works without WebGPU).
+
 ## What is measured and what is estimated
 
 | Part | Source | Accuracy |
@@ -38,7 +43,8 @@ Version history: v1 (Nov 26) guessed the rooms from the video. v2 (Nov 26) moved
 
 | Path | What it is |
 |-|-|
-| `index.html` | The model (Three.js from a CDN, no build step) |
+| `index.html` + `js/` + `assets/` | The textured model (Three.js WebGPU from a CDN, no build step) |
+| `classic.html` | The simple model |
 | `img/` | Room photos. `z01`-`z14` are the Zillow listing photos, `v###` are frames from the tour video (the number is roughly the second in the video) |
 | `604-tennyson-house-tour.mp4` | The full house tour video (3:15) |
 | `604-tennyson-ave.glb` | 3D export in meters, for Blender, SketchUp and similar tools |
@@ -66,4 +72,4 @@ Then open http://localhost:8000. Opening the file directly also works, but some 
 
 ## Credits
 
-Listing photos and video: Bin Zhou, Open Realty. Floor plan: Blu Skye Media (bsm.photos). Building outlines: OpenStreetMap contributors (ODbL), from City of Palo Alto data. Aerial imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics).
+Visual design, materials, trees and yard: Alex (604-tennyson-real). Textures: Poly Haven (CC0). Listing photos and video: Bin Zhou, Open Realty. Floor plan: Blu Skye Media (bsm.photos). Building outlines: OpenStreetMap contributors (ODbL), from City of Palo Alto data. Aerial imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics).
