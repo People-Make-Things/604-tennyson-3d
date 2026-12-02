@@ -151,10 +151,11 @@ const ROOMS = [
  {id:'living',f:0,r:[17.7,20.6,44.9,41.1],dims:'22 x 19',name:'Living room',floor:C.oak,hole:[40.9,31.6,44.6,38.9],lbl:[30,30],
   desc:'Largest room on the main level. Fireplace on the back wall, the stair up along the east wall with the basement stair behind it. Double doors to the dining room, a door to the den and a door to the family room.',
   idea:'Living room / lounge', imgs:['z07','z08','v018','v019','v056'], t:16},
- {id:'entry',f:0,r:[17.7,9.5,28.1,20.6],name:'Entry',floor:C.tileBeige,
-  desc:'Front hall with a coat closet. The front door opens from the covered porch. Doors lead into the living room and the den.', imgs:['v016'], t:12},
+ {id:'entry',f:0,r:[20.7,15.4,28.1,20.6],name:'Entry',floor:C.oak,
+  desc:'Small front hall right behind the main door, with a coat closet. It opens straight into the living room.', imgs:['v016','v018'], t:12},
+ {id:'clE',f:0,r:[17.7,15.4,20.7,20.6],name:'Closet',floor:C.oak,mini:true,desc:'Coat closet by the front door.',imgs:[],t:null},
  {id:'den',f:0,r:[0,9.5,17.7,27.5],dims:'15.5 x 15.5',name:'Den',floor:C.oakDark,wall:C.den,
-  desc:'Wood-paneled room with a stone fireplace, built-in shelves and windows on the Webster St side. Opens to the entry, living room, dining room and the office.',
+  desc:'Wood-paneled room with a stone fireplace, built-in shelves and windows on the Webster St side. Has its own side door off the front porch, and opens to the living room, dining room and the office.',
   idea:'Office', imgs:['z09','v030','v032','v034'], t:28},
  {id:'office',f:0,r:[0,0,14.2,9.5],dims:'14 x 10',name:'Office / bedroom',floor:C.oak,
   desc:'Front corner room with a bay window, its own closet and a half bath. Counts as one of the 5 bedrooms.',
@@ -203,8 +204,10 @@ const ROOMS = [
  {id:'base',f:-1,r:[5.6,26.9,44.6,41.9],dims:'39 x 15',name:'Unfinished basement',floor:C.slab,wall:C.cwall,lbl:[24,34],
   desc:'Unfinished basement under the living and dining rooms. The stair comes down from behind the main stair in the living room. Where it sits under the house is read from the plan, which draws it apart from the other levels.', imgs:[], t:null},
  // outside
- {id:'porch',f:0,r:[28.1,12.5,38.3,20.6],name:'Front porch',floor:C.brick,out:true,
-  desc:'Covered porch in front of the living room, under the upstairs bedroom. Brick steps and the red front door into the entry.', imgs:['v014','v016'], t:10},
+ {id:'porch',f:0,r:[17.7,9.5,28.1,15.4],name:'Front porch',floor:C.brick,out:true,lbl:[22.9,11.5],
+  desc:'Brick porch at the end of the front walk, tucked next to the gabled den wing. The main door (red, with glass side panels) is straight ahead. A second door on the right side goes into the den.', imgs:['z01','v014','v016'], t:10},
+ {id:'cover',f:0,r:[28.1,12.5,38.3,20.6],name:'Covered area',floor:C.brick,out:true,
+  desc:'Open area in front of the living room windows, under the upstairs bedroom. The floor plan shows it as outside space with no door.', imgs:[], t:null},
  {id:'patio',f:0,r:[44.9,51.8,56.1,57.3],name:'Patio',floor:C.brick,out:true,
   desc:'Small patio outside the back bedroom French doors.', imgs:[], t:null},
  {id:'stoopF',f:0,r:[31.4,57.7,37.4,62.4],name:'Back steps',floor:C.brick,out:true,
@@ -227,7 +230,7 @@ const rectsOf = rm => [rm.r, ...(rm.more || [])];
 // openings: [floor, 'h' (wall at z=const) | 'v' (wall at x=const), at, center, width, type]
 const OPEN = [
  // ground: doors and openings
- [0,'v',28.1,17.6,3.4,'front'], [0,'h',20.6,24.4,3.4,'door'], [0,'v',17.7,12.5,2.8,'door'], [0,'v',17.7,23.5,2.8,'door'],
+ [0,'h',15.4,24.4,3.2,'front'], [0,'h',15.4,22.05,1.4,'lite'], [0,'h',15.4,26.75,1.4,'lite'], [0,'h',20.6,24.4,5,'open'], [0,'v',20.7,18,2.2,'door'], [0,'v',17.7,12.5,2.8,'door'], [0,'v',17.7,23.5,2.8,'door'],
  [0,'v',17.7,33,5,'open'], [0,'h',27.5,12.4,2.6,'door'], [0,'h',9.5,2.7,2.6,'door'], [0,'v',14.2,3.4,2.2,'door'], [0,'v',14.2,7.3,2.2,'door'],
  [0,'h',39.7,15.5,3.4,'open'], [0,'h',39.7,3,3.4,'open'], [0,'v',0,37.8,3,'door'], [0,'h',52.1,12.45,10.5,'gap'], [0,'h',57.3,13.5,3,'door'],
  [0,'v',17.7,43.3,2.6,'door'], [0,'v',24.4,43.3,2.6,'door'], [0,'h',41.1,39.8,3,'door'], [0,'h',57.7,34.4,4.5,'french'],
@@ -236,7 +239,7 @@ const OPEN = [
  // ground: windows
  [0,'h',0,7,4,'win'], [0,'v',0,2.6,2.4,'win'], [0,'v',0,6.8,2.4,'win'],
  [0,'v',0,12.5,3,'win'], [0,'v',0,17.5,3,'win'], [0,'v',0,22.5,3,'win'], [0,'v',0,31,3,'win'], [0,'v',0,34.5,2.4,'win'], [0,'v',0,46,4,'win'],
- [0,'h',20.6,32,4,'win'], [0,'h',20.6,37,3,'win'], [0,'h',20.6,41.5,3,'win'], [0,'h',9.5,22.5,3,'win'],
+ [0,'h',20.6,32,4,'win'], [0,'h',20.6,37,3,'win'], [0,'h',20.6,41.5,3,'win'],
  [0,'h',16.5,53,4,'win'], [0,'v',61.4,21,3,'win'], [0,'v',61.4,26.5,3,'win'], [0,'v',61.4,37.5,2.4,'win'], [0,'v',61.4,48,3,'win'],
  [0,'h',57.7,27.5,3,'win'], [0,'h',57.7,41.5,3,'win'], [0,'v',44.9,54.5,2.6,'win'], [0,'h',57.3,9.5,2.6,'win'], [0,'h',52.1,3.5,3,'win'],
  // upstairs
@@ -300,6 +303,7 @@ const T = 0.35;
 function spec(type, H) {
   if (type === 'win') return {sill:3, head:Math.min(6.8, H-0.4), glass:true};
   if (type === 'french') return {sill:0, head:Math.min(7.4, H-0.3), glass:true};
+  if (type === 'lite') return {sill:0.4, head:Math.min(7, H-0.3), glass:true};
   if (type === 'open') return {sill:0, head:Math.min(7.6, H-0.3)};
   return {sill:0, head:Math.min(7, H-0.3)};
 }
@@ -330,7 +334,8 @@ function wallLine(parent, f, kind, at, a0, a1, inset, color) {
     if (H > sp.head) put(sp.head, H);
     if (sp.glass) { const g = put(sp.sill, sp.head, glassMat); g.castShadow = false; g.scale[kind==='h'?'z':'x'] = 0.08; }
     if (o.type === 'front' && Math.abs(s - (o.c-o.w/2)) < 0.01) {
-      box(parent, at-0.22, s+0.1, at-0.05, s+o.w*0.9, y0, y0+7, '#A3302A', {name:'Front door'});
+      if (kind === 'h') box(parent, s+0.1, at+0.1, s+0.27, at+o.w*0.85, y0, y0+7, '#A3302A', {name:'Front door'});
+      else box(parent, at-0.22, s+0.1, at-0.05, s+o.w*0.9, y0, y0+7, '#A3302A', {name:'Front door'});
     }
   }
 }
@@ -461,8 +466,8 @@ low(44.9, 33.5, 62, 52.4, 'Bedroom wing roof'); low(17.4, 8.9, 28.4, 12.5, 'Entr
 slabZ(4.5, 8, 41.5, 45, glassMat, 9.65, 0.12, () => 0); slabZ(10.5, 14, 41.5, 45, glassMat, 9.65, 0.12, () => 0);
 box(G.roof, 15.8, 16.6, 17.4, 20, 9.6, 22, '#8C5A46', {name:'Chimney'});
 // porch posts and steps
-[[28.6,13],[37.8,13]].forEach(([x,z]) => box(F0, x-0.3, z-0.3, x+0.3, z+0.3, 0, 9.1, '#2F5D50', {name:'Porch post'}));
-box(F0, 29.5, 9.6, 37, 12.5, -0.6, -0.15, C.brick, {name:'Porch steps'}); box(F0, 29.5, 11, 37, 12.5, -0.15, 0, C.brick);
+[[27.8,9.8],[28.6,13],[37.8,13]].forEach(([x,z]) => box(F0, x-0.3, z-0.3, x+0.3, z+0.3, 0, 9.1, '#2F5D50', {name:'Porch post'}));
+box(F0, 19.4, 6.6, 27.6, 9.5, -0.6, -0.15, C.brick, {name:'Porch steps'}); box(F0, 19.4, 8, 27.6, 9.5, -0.15, 0, C.brick);
 G.roof.visible = false;
 
 // ---------- garden ----------
@@ -472,10 +477,10 @@ box(GD, -70, -62, 120, -41, -0.65, -0.55, '#8F918C', {cast:false, name:'Tennyson
 box(GD, -70, -41, 120, -35, -0.5, -0.3, C.concrete, {cast:false, name:'Sidewalk'});
 box(GD, -70, -41, -50, 130, -0.64, -0.56, '#8F918C', {cast:false, name:'Webster St'});
 box(GD, -50, -35, -44, 130, -0.5, -0.3, C.concrete, {cast:false, name:'Sidewalk'});
-box(GD, 31.2, -35, 35.2, 9.6, -0.32, -0.2, C.concrete, {cast:false, name:'Front walk'});
+box(GD, 22.4, -35, 26.4, 6.6, -0.32, -0.2, C.concrete, {cast:false, name:'Front walk'});
 box(GD, 66, -35, 76, 62, -0.32, -0.22, C.gravel, {cast:false, name:'Driveway'});
 box(GD, 72, 52, 72.8, 53, -0.3, 4.5, '#E5E3DD', {name:'EV charger'});
-for (let x = -42; x < 66; x += 0.7) if (x < 30.7 || x > 35.7) box(GD, x, -35.2, x+0.28, -35, -0.3, 3.2, '#F4F3EE', {cast:false});
+for (let x = -42; x < 66; x += 0.7) if (x < 21.9 || x > 26.9) box(GD, x, -35.2, x+0.28, -35, -0.3, 3.2, '#F4F3EE', {cast:false});
 box(GD, -42, -35.3, 66, -35.1, 1.9, 2.2, '#F4F3EE', {cast:false});
 for (let k = 0; k < 3; k++) box(GD, -10, 98+k*2.6, 44, 118, -0.3, 0.6*(k+1)-0.3, k===2 ? C.grass2 : C.brick, {cast:false, name:'Terrace'});
 const path = (p, w) => { for (let t = 0; t < 1; t += 0.02) {
@@ -496,7 +501,7 @@ const tree = (x, z, h, kind) => {
   else { leaf(x, h*0.62, z, h*0.28, kind === 'maple' ? '#B8643A' : '#6E8F4E'); leaf(x+h*0.12, h*0.5, z-h*0.08, h*0.2, kind === 'maple' ? '#C9873F' : '#7E9C58'); }
 };
 tree(-16,104,70,'redwood'); tree(-4,112,62,'redwood'); tree(56,110,66,'redwood'); tree(78,-26,60,'redwood');
-tree(-14,-22,18,'maple'); tree(48,-18,24,'oak'); tree(-24,64,26,'oak'); tree(72,86,30,'oak'); tree(22,-14,14,'maple'); tree(-26,20,34,'oak');
+tree(-14,-22,18,'maple'); tree(48,-18,24,'oak'); tree(-24,64,26,'oak'); tree(72,86,30,'oak'); tree(12,-16,14,'maple'); tree(-26,20,34,'oak');
 [[-4,-6],[-6,4],[42,6],[52,8],[-6,24],[64,26]].forEach(([x,z]) => leaf(x, 1.6, z, 2.2, '#5F7F45'));
 ROOMS.filter(r => YARD.includes(r.id)).forEach(rm => {
   const [x0,z0,x1,z1] = rm.r;
@@ -624,7 +629,7 @@ document.getElementById('walk').onclick = () => plc.lock();
 plc.addEventListener('lock', () => {
   walking = true; saved = {p:camera.position.clone(), t:orbit.target.clone(), v:view};
   orbit.enabled = false; setView('all'); G.roof.visible = false; walkFloor = 0;
-  camera.position.set(33, 5.5, 2); camera.lookAt(33, 5.5, 20);
+  camera.position.set(24.4, 5.5, -4); camera.lookAt(24.4, 5.5, 20);
   document.getElementById('walkhint').hidden = false; document.getElementById('cross').hidden = false; select(null);
 });
 plc.addEventListener('unlock', () => {
