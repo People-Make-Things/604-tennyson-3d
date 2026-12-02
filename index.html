@@ -104,7 +104,7 @@ dialog form button{font:inherit;border:0;border-radius:6px;padding:6px 10px;back
     <li>Owner pays yard service; tenant pays utilities and internet</li>
     <li>Parcel 124-03-001 | listed by Bin Zhou, Open Realty</li>
   </ul></details>
-  <p class="note">Rooms, sizes, doors and stairs follow the listing floor plan (Blu Skye Media), lined up with the City of Palo Alto building outline. The plan says its sizes are approximate. Roof, dormers and skylights come from the aerial photo. Click any room to see its photos.</p>
+  <p class="note">Room sizes come from the listing floor plan (Blu Skye Media), shown in meters and feet. The plan says its sizes are approximate, so measure on site before buying big pieces. Rooms without a size on the plan are marked ~ and are estimates. Roof and dormers come from the aerial photo.</p>
 </nav>
 <aside id="panel" hidden aria-live="polite">
   <button class="x" aria-label="Close">&times;</button>
@@ -147,6 +147,9 @@ const C = { wall:'#F4F2EC', den:'#6E3B22', bathG:'#DCE7D8', half:'#C9CCC6',
   brick:'#9C4A36', deck:'#A39C8C', grass:'#8FAF6B', grass2:'#7FA05E', concrete:'#CFCBC3', gravel:'#B7B1A4',
   slab:'#A9A59C', cwall:'#C9C5BB' };
 
+// The plan is drawn a bit larger than its own room sizes. KX/KZ shrink the house so rooms match the sizes written on the plan.
+const KX = 0.93, KZ = 0.95;
+
 const ROOMS = [
  // ground floor
  {id:'living',f:0,r:[17.7,20.6,44.9,41.1],dims:'22 x 19',name:'Living room',floor:C.oak,hole:[40.9,31.6,44.6,38.9],lbl:[30,30],
@@ -155,19 +158,19 @@ const ROOMS = [
  {id:'entry',f:0,r:[20.7,15.4,28.1,20.6],name:'Entry',floor:C.oak,
   desc:'Small front hall right behind the main door, with a coat closet. It opens straight into the living room.', imgs:['v016','v018'], t:12},
  {id:'clE',f:0,r:[17.7,15.4,20.7,20.6],name:'Closet',floor:C.oak,mini:true,desc:'Coat closet by the front door.',imgs:[],t:null},
- {id:'den',f:0,r:[0,9.5,17.7,27.5],dims:'15.5 x 15.5',name:'Den',floor:C.oakDark,wall:C.den,
+ {id:'den',f:0,r:[0,10.8,17.7,27.5],dims:'15.5 x 15.5',name:'Den',floor:C.oakDark,wall:C.den,
   desc:'Wood-paneled room with a stone fireplace, built-in shelves and windows on the Webster St side. Has its own side door off the front porch, and opens to the living room, dining room and the office.',
   idea:'Office', imgs:['z09','v030','v032','v034'], t:28},
- {id:'office',f:0,r:[0,0,14.2,9.5],dims:'14 x 10',name:'Office / bedroom',floor:C.oak,
+ {id:'office',f:0,r:[0,0,14.2,10.8],dims:'14 x 10',name:'Office / bedroom',floor:C.oak,
   desc:'Front corner room with a bay window, its own closet and a half bath. Counts as one of the 5 bedrooms.',
   idea:'Office or guest room', imgs:[], t:null},
  {id:'half',f:0,r:[14.2,0,17.7,5.1],name:'Half bath',floor:C.tileBeige,wall:C.half,
   desc:'Powder room off the office/bedroom, with a wall-mounted sink and toilet.', imgs:['v047'], t:42},
- {id:'clO',f:0,r:[14.2,5.1,17.7,9.5],name:'Closet',floor:C.oak,mini:true,desc:'Office/bedroom closet.',imgs:[],t:null},
+ {id:'clO',f:0,r:[14.2,5.1,17.7,10.8],name:'Closet',floor:C.oak,mini:true,desc:'Office/bedroom closet.',imgs:[],t:null},
  {id:'dining',f:0,r:[0,27.5,17.7,39.7],dims:'15.5 x 11',name:'Dining room',floor:C.oak,
   desc:'Formal dining room between the den and the kitchen, with built-in cabinets. Double doors to the living room and a side door outside.',
   idea:'Meeting room', imgs:['z06'], t:56},
- {id:'kitchen',f:0,r:[0,39.7,17.7,52.1],more:[[7.2,52.1,17.7,57.3]],dims:'16 x 17.5',name:'Kitchen / breakfast nook',floor:C.terra,lbl:[9,46],
+ {id:'kitchen',f:0,r:[0,39.7,17.7,52.1],more:[[7.2,52.1,17.7,58.5]],dims:'16 x 17.5',name:'Kitchen / breakfast nook',floor:C.terra,lbl:[9,46],
   desc:'Kitchen with a breakfast nook in the back bump-out. Vaulted ceiling with skylights, terracotta tile floor, oak cabinets and a peninsula toward the dining room. A door in the nook goes out to the back steps.',
   imgs:['z04','z03','z05','v080','v081','v082','v083'], t:60},
  {id:'laundry',f:0,r:[17.7,41.1,24.4,49.2],name:'Laundry',floor:C.terra,
@@ -202,7 +205,7 @@ const ROOMS = [
  {id:'bathU',f:1,r:[31.5,20.3,38.3,27],name:'Full bath (upstairs)',floor:C.tileWhite,
   desc:'Tub with hand shower under the roof slope, cast-iron wall sink and toilet. Between the two upstairs bedrooms.', imgs:['z10','v151','v153'], t:146},
  // basement
- {id:'base',f:-1,r:[5.6,26.9,44.6,41.9],dims:'39 x 15',name:'Unfinished basement',floor:C.slab,wall:C.cwall,lbl:[24,34],
+ {id:'base',f:-1,r:[3.5,26.9,45.8,43.1],dims:'39 x 15',name:'Unfinished basement',floor:C.slab,wall:C.cwall,lbl:[24,35],
   desc:'Unfinished basement under the living and dining rooms. The stair comes down from behind the main stair in the living room. Where it sits under the house is read from the plan, which draws it apart from the other levels.', imgs:[], t:null},
  // outside
  {id:'porch',f:0,r:[17.7,9.5,28.1,15.4],name:'Front porch',floor:C.brick,out:true,lbl:[22.9,11.5],
@@ -211,7 +214,7 @@ const ROOMS = [
   desc:'Small patio outside the back bedroom French doors.', imgs:[], t:null},
  {id:'stoopF',f:0,r:[31.4,57.7,37.4,62.4],name:'Back steps',floor:C.brick,out:true,
   desc:'Landing outside the family room French doors.', imgs:[], t:null},
- {id:'stoopK',f:0,r:[10.5,57.3,16.6,62.4],name:'Kitchen steps',floor:C.brick,out:true,
+ {id:'stoopK',f:0,r:[10.5,58.5,16.6,63],name:'Kitchen steps',floor:C.brick,out:true,
   desc:'Landing outside the breakfast nook door, next to the wisteria pergola.', imgs:[], t:null},
  {id:'terrace',f:1,r:[24.4,33.5,44.9,54.8],dims:'19.5 x 20.5',name:'Roof terrace',floor:C.deck,out:true,
   desc:'Large roof terrace on top of the family room, reached through a door from the stair landing.', imgs:['v133'], t:128},
@@ -230,8 +233,8 @@ const rectsOf = rm => [rm.r, ...(rm.more || [])];
 const OPEN = [
  // ground: doors and openings
  [0,'h',15.4,24.4,3.2,'front'], [0,'h',15.4,22.05,1.4,'lite'], [0,'h',15.4,26.75,1.4,'lite'], [0,'h',20.6,24.4,5,'open'], [0,'v',20.7,18,2.2,'door'], [0,'v',17.7,12.5,2.8,'door'], [0,'v',17.7,23.5,2.8,'door'],
- [0,'v',17.7,33,5,'open'], [0,'h',27.5,12.4,2.6,'door'], [0,'h',9.5,2.7,2.6,'door'], [0,'v',14.2,3.4,2.2,'door'], [0,'v',14.2,7.3,2.2,'door'],
- [0,'h',39.7,15.5,3.4,'open'], [0,'h',39.7,3,3.4,'open'], [0,'v',0,37.8,3,'door'], [0,'h',52.1,12.45,10.5,'gap'], [0,'h',57.3,13.5,3,'door'],
+ [0,'v',17.7,33,5,'open'], [0,'h',27.5,12.4,2.6,'door'], [0,'h',10.8,2.7,2.6,'door'], [0,'v',14.2,3.4,2.2,'door'], [0,'v',14.2,7.3,2.2,'door'],
+ [0,'h',39.7,15.5,3.4,'open'], [0,'h',39.7,3,3.4,'open'], [0,'v',0,37.8,3,'door'], [0,'h',52.1,12.45,10.5,'gap'], [0,'h',58.5,13.5,3,'door'],
  [0,'v',17.7,43.3,2.6,'door'], [0,'v',24.4,43.3,2.6,'door'], [0,'h',41.1,39.8,3,'door'], [0,'h',57.7,34.4,4.5,'french'],
  [0,'v',44.9,40,2.2,'open'], [0,'v',51.8,36.4,2.4,'door'], [0,'h',31.6,46.6,2.8,'door'], [0,'h',41.1,46.9,2.8,'door'],
  [0,'h',51.8,51.8,4.5,'french'], [0,'h',31.6,56.6,7,'open'], [0,'v',58.4,43.3,2.4,'door'], [0,'v',49.1,39.6,2.2,'door'], [0,'v',24.4,53,3,'win'],
@@ -240,7 +243,7 @@ const OPEN = [
  [0,'v',0,12.5,3,'win'], [0,'v',0,17.5,3,'win'], [0,'v',0,22.5,3,'win'], [0,'v',0,31,3,'win'], [0,'v',0,34.5,2.4,'win'], [0,'v',0,46,4,'win'],
  [0,'h',20.6,32,4,'win'], [0,'h',20.6,37,3,'win'], [0,'h',20.6,41.5,3,'win'],
  [0,'h',16.5,53,4,'win'], [0,'v',61.4,21,3,'win'], [0,'v',61.4,26.5,3,'win'], [0,'v',61.4,37.5,2.4,'win'], [0,'v',61.4,48,3,'win'],
- [0,'h',57.7,27.5,3,'win'], [0,'h',57.7,41.5,3,'win'], [0,'v',44.9,54.5,2.6,'win'], [0,'h',57.3,9.5,2.6,'win'], [0,'h',52.1,3.5,3,'win'],
+ [0,'h',57.7,27.5,3,'win'], [0,'h',57.7,41.5,3,'win'], [0,'v',44.9,54.5,2.6,'win'], [0,'h',58.5,9.5,2.6,'win'], [0,'h',52.1,3.5,3,'win'],
  // upstairs
  [1,'h',33.5,40.6,3.2,'french'], [1,'v',44.9,31.8,2.6,'door'], [1,'v',38.3,29.4,2.6,'door'], [1,'v',38.3,23.5,2.4,'door'],
  [1,'h',20.3,22.75,10.7,'gap'], [1,'v',31.5,30.25,6.5,'gap'], [1,'h',20.3,30,2.4,'win'], [1,'h',20.3,35,2.4,'win'], [1,'h',20.3,42.6,2.4,'win'], [1,'h',28.3,57.5,2.2,'door'], [1,'h',28.6,21,2.2,'door'], [1,'h',19.1,21,2.2,'door'], [1,'h',16,26.3,2.2,'door'],
@@ -282,6 +285,8 @@ const root = new THREE.Group(); root.name = '604 Tennyson Ave'; scene.add(root);
 const G = { f0:new THREE.Group(), f1:new THREE.Group(), fb:new THREE.Group(), roof:new THREE.Group(), garden:new THREE.Group(), furn0:new THREE.Group(), furn1:new THREE.Group() };
 G.f0.name='Main level'; G.f1.name='Upper level'; G.fb.name='Basement'; G.roof.name='Roof'; G.garden.name='Garden'; G.furn0.name='Sample furniture main'; G.furn1.name='Sample furniture upper';
 root.add(G.f0, G.f1, G.fb, G.roof, G.garden); G.f0.add(G.furn0); G.f1.add(G.furn1);
+[G.f0, G.f1, G.fb, G.roof].forEach(g => g.scale.set(KX, 1, KZ));
+G.furn0.scale.set(1/KX, 1, 1/KZ); G.furn1.scale.set(1/KX, 1, 1/KZ); // furniture keeps its true size
 const groupOf = rm => YARD.includes(rm.id) ? G.garden : rm.f === 1 ? G.f1 : rm.f === -1 ? G.fb : G.f0;
 
 const matCache = {};
@@ -389,8 +394,8 @@ box(F0, 15.7, 16.4, 17.55, 20.4, 0, 5.2, '#8D8A82', {name:'Stone fireplace'}); b
 [[13.2,16.9],[4.9,10.9]].forEach(([a,b]) => { box(F0, a, 26.4, b, 27.3, 0, 7.2, '#5A2F1A', {name:'Built-in shelves'});
   for (let k = 1; k < 5; k++) box(F0, a, 26.2, b, 26.45, k*1.6, k*1.6+0.12, '#4F2916'); });
 // kitchen: counter with sink on the east wall, stove in the nook, back counter, peninsula
-box(F0, 15.4, 44.5, 17.5, 57, 0, 2.9, '#9C6A3A', {name:'Counter'}); box(F0, 15.3, 44.5, 17.55, 57, 2.9, 3.1, '#ECEAE3');
-box(F0, 7.4, 55, 10.6, 57.1, 0, 2.9, '#9C6A3A', {name:'Stove'}); box(F0, 7.4, 55, 10.6, 57.1, 2.9, 3.1, '#3A3A3A');
+box(F0, 15.4, 44.5, 17.5, 58.2, 0, 2.9, '#9C6A3A', {name:'Counter'}); box(F0, 15.3, 44.5, 17.55, 58.2, 2.9, 3.1, '#ECEAE3');
+box(F0, 7.4, 56.2, 10.6, 58.3, 0, 2.9, '#9C6A3A', {name:'Stove'}); box(F0, 7.4, 56.2, 10.6, 58.3, 2.9, 3.1, '#3A3A3A');
 box(F0, 0.2, 49.8, 7.2, 51.9, 0, 2.9, '#9C6A3A', {name:'Counter'}); box(F0, 0.2, 49.7, 7.2, 51.9, 2.9, 3.1, '#ECEAE3');
 box(F0, 6, 40, 13.2, 41.8, 0, 2.9, '#9C6A3A', {name:'Peninsula'}); box(F0, 5.9, 39.9, 13.3, 41.9, 2.9, 3.1, '#ECEAE3');
 // laundry
@@ -408,7 +413,7 @@ const rail = '#F4F2EC';
 box(F1, 24.4, 54.6, 44.9, 54.8, 10, 13.2, rail); box(F1, 24.4, 33.5, 24.6, 54.8, 10, 13.2, rail); box(F1, 44.7, 33.5, 44.9, 54.8, 10, 13.2, rail);
 box(F1, 24.4, 33.5, 44.9, 54.8, 9, 9.75, '#E7E5DE', {name:'Terrace structure'});
 // basement: a few posts
-[[15,34.4],[25,34.4],[35,34.4]].forEach(([x,z]) => box(FB, x-0.3, z-0.3, x+0.3, z+0.3, -8, -0.3, '#8A8478', {name:'Post'}));
+[[15,35],[25,35],[35,35]].forEach(([x,z]) => box(FB, x-0.3, z-0.3, x+0.3, z+0.3, -8, -0.3, '#8A8478', {name:'Post'}));
 
 // ---------- roof ----------
 const roofMat = mat('#5D615E'), endMat = mat('#F1F0EA', {side:THREE.DoubleSide});
@@ -460,7 +465,7 @@ slab(-1, 8.6, 9.2, 19.3, -1.2, 22); slab(9.2, 19.3, 18.2, 10.3, -1.2, 22);
   box(G.roof, 7.4, -0.15, 11, 0.05, 11.5, 14.5, '#BFD8E0', {material:glassMat}); }
 // low roofs over the one-story parts
 const low = (x0, z0, x1, z1, name) => box(G.roof, x0, z0, x1, z1, 9.1, 9.6, '#6A6E6A', {name});
-low(-0.6, 22, 17.7, 52.7, 'Kitchen and dining roof'); low(7.2, 52.1, 18.3, 57.9, 'Nook roof');
+low(-0.6, 22, 17.7, 52.7, 'Kitchen and dining roof'); low(7.2, 52.1, 18.3, 59.1, 'Nook roof');
 low(17.7, 33.5, 24.4, 49.8, 'Laundry roof'); low(24.4, 54.8, 45.5, 58.3, 'Family room roof');
 low(44.9, 33.5, 62, 52.4, 'Bedroom wing roof'); low(17.4, 8.9, 28.4, 12.5, 'Entry roof');
 slabZ(4.5, 8, 41.5, 45, glassMat, 9.65, 0.12, () => 0); slabZ(10.5, 14, 41.5, 45, glassMat, 9.65, 0.12, () => 0);
@@ -477,24 +482,24 @@ box(GD, -70, -62, 120, -41, -0.65, -0.55, '#8F918C', {cast:false, name:'Tennyson
 box(GD, -70, -41, 120, -35, -0.5, -0.3, C.concrete, {cast:false, name:'Sidewalk'});
 box(GD, -70, -41, -50, 130, -0.64, -0.56, '#8F918C', {cast:false, name:'Webster St'});
 box(GD, -50, -35, -44, 130, -0.5, -0.3, C.concrete, {cast:false, name:'Sidewalk'});
-box(GD, 22.4, -35, 26.4, 6.6, -0.32, -0.2, C.concrete, {cast:false, name:'Front walk'});
+box(GD, 20.7, -35, 24.7, 6.3, -0.32, -0.2, C.concrete, {cast:false, name:'Front walk'});
 box(GD, 66, -35, 76, 62, -0.32, -0.22, C.gravel, {cast:false, name:'Driveway'});
 box(GD, 72, 52, 72.8, 53, -0.3, 4.5, '#E5E3DD', {name:'EV charger'});
-for (let x = -42; x < 66; x += 0.7) if (x < 21.9 || x > 26.9) box(GD, x, -35.2, x+0.28, -35, -0.3, 3.2, '#F4F3EE', {cast:false});
+for (let x = -42; x < 66; x += 0.7) if (x < 20.2 || x > 25.2) box(GD, x, -35.2, x+0.28, -35, -0.3, 3.2, '#F4F3EE', {cast:false});
 box(GD, -42, -35.3, 66, -35.1, 1.9, 2.2, '#F4F3EE', {cast:false});
 for (let k = 0; k < 3; k++) box(GD, -10, 98+k*2.6, 44, 118, -0.3, 0.6*(k+1)-0.3, k===2 ? C.grass2 : C.brick, {cast:false, name:'Terrace'});
 const path = (p, w) => { for (let t = 0; t < 1; t += 0.02) {
   const b = (a,i,t) => (1-t)**3*a[0][i] + 3*(1-t)**2*t*a[1][i] + 3*(1-t)*t*t*a[2][i] + t**3*a[3][i];
   const x = b(p,0,t), z = b(p,1,t), t2 = Math.min(1, t+0.02), x2 = b(p,0,t2), z2 = b(p,1,t2), m = new THREE.Mesh(boxGeo, mat(C.brick));
   m.scale.set(w, 0.12, Math.hypot(x2-x, z2-z)+0.4); m.position.set(x, -0.24, z); m.rotation.y = Math.atan2(x2-x, z2-z); m.receiveShadow = true; GD.add(m); } };
-path([[34.4,62.4],[34,74],[30,80],[30,98]], 3.2); path([[50.5,57.3],[52,72],[24,84],[20,98]], 2.6);
+path([[32,59.3],[32,72],[30,80],[30,98]], 3.2); path([[47,54.4],[49,72],[24,84],[20,98]], 2.6);
 // pergola behind the kitchen
 const PG = '#6B5847';
-[-4.6, 1, 6.6].forEach(x => [53.2, 59.5, 65.6].forEach(z => box(GD, x-0.3, z-0.3, x+0.3, z+0.3, 0, 8.6, PG, {name:'Pergola post'})));
-[-4.6, 1, 6.6].forEach(x => box(GD, x-0.25, 52.8, x+0.25, 66, 8.6, 9.3, PG));
-for (let z = 53; z <= 66; z += 1.6) box(GD, -5, z-0.12, 7, z+0.12, 9.3, 9.6, PG);
+[-4.3, 0.9, 6.1].forEach(x => [50.5, 56.5, 62.3].forEach(z => box(GD, x-0.3, z-0.3, x+0.3, z+0.3, 0, 8.6, PG, {name:'Pergola post'})));
+[-4.3, 0.9, 6.1].forEach(x => box(GD, x-0.25, 50.1, x+0.25, 62.7, 8.6, 9.3, PG));
+for (let z = 50.3; z <= 62.6; z += 1.6) box(GD, -4.65, z-0.12, 6.5, z+0.12, 9.3, 9.6, PG);
 const leaf = (x, y, z, r, c) => { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), mat(c, {flatShading:true})); s.position.set(x, y, z); s.castShadow = true; GD.add(s); };
-[[-2,10,55,2],[4,10.2,61,2.4],[-3,9.8,63,1.8],[5,10,54.5,2.1]].forEach(([x,y,z,r]) => leaf(x,y,z,r,'#7B6A9A'));
+[[-2,10,52,2],[3.7,10.2,58,2.4],[-3,9.8,60,1.8],[4.6,10,51.5,2.1]].forEach(([x,y,z,r]) => leaf(x,y,z,r,'#7B6A9A'));
 const tree = (x, z, h, kind) => {
   box(GD, x-0.6, z-0.6, x+0.6, z+0.6, 0, h*0.35, '#5B4334', {name:'Trunk'});
   if (kind === 'redwood') { const c = new THREE.Mesh(new THREE.ConeGeometry(h*0.17, h*0.8, 9), mat('#3E5B3A', {flatShading:true})); c.position.set(x, h*0.58, z); c.castShadow = true; GD.add(c); }
@@ -514,25 +519,29 @@ ROOMS.filter(r => YARD.includes(r.id)).forEach(rm => {
   st('Tennyson Ave', 10, -51); st('Webster St', -60, 40); }
 
 // ---------- sample furniture ----------
+const fb = (p, x0, z0, x1, z1, y0, y1, c, o) => { const cx = (x0+x1)/2*KX, cz = (z0+z1)/2*KZ, hx = (x1-x0)/2, hz = (z1-z0)/2; return box(p, cx-hx, cz-hz, cx+hx, cz+hz, y0, y1, c, o); };
 const FU = G.furn0, FV = G.furn1, fab = '#7D8A78', wood = '#5C4A3A', dark = '#3C3A36', bed = '#E7E3D8';
-box(FU, 22, 24, 36, 36, 0.01, 0.06, '#C9C2B0', {cast:false}); box(FU, 24.5, 23.6, 33.5, 26.2, 0, 2.6, fab, {name:'Sofa'}); box(FU, 24.5, 33.4, 33.5, 36, 0, 2.6, fab, {name:'Sofa'}); box(FU, 27, 28.9, 31, 30.9, 0, 1.4, wood);
-box(FU, 3.5, 31, 14, 36, 2.3, 2.5, dark, {name:'Meeting table'}); box(FU, 4, 31.5, 13.5, 35.5, 0, 2.3, dark);
-[[5,29.9],[8.75,29.9],[12.5,29.9],[5,37.1],[8.75,37.1],[12.5,37.1]].forEach(([x,z]) => box(FU, x-0.8, z-0.8, x+0.8, z+0.8, 0, 3, '#2F3B33', {name:'Chair'}));
-[[2,11.5],[9.5,11.5],[2,19],[9.5,19]].forEach(([x,z]) => { box(FU, x, z, x+5, z+2.5, 0, 2.5, '#D9D4C7', {name:'Desk'}); box(FU, x+1.8, z+2.8, x+3.2, z+4.2, 0, 3.2, '#2F3B33'); });
-box(FU, 3, 1.5, 9, 4, 0, 2.5, '#D9D4C7', {name:'Desk'});
-box(FU, 52, 44.5, 57.5, 51.2, 0, 2, bed, {name:'Bed'}); box(FU, 50, 22, 55.5, 28.7, 0, 2, bed, {name:'Bed'});
-box(FU, 27, 46, 40, 52, 0, 2.6, fab, {name:'Sectional'});
-box(FV, 50, 20.5, 55.5, 27.2, 10, 12, bed, {name:'Bed'}); box(FV, 21.5, 23.5, 28, 29.5, 10, 12, bed, {name:'Bed'});
-box(FV, 28, 40, 34, 46, 12.4, 12.6, wood, {name:'Terrace table'}); box(FV, 28.5, 40.5, 33.5, 45.5, 10, 12.4, wood);
+fb(FU, 22, 24, 36, 36, 0.01, 0.06, '#C9C2B0', {cast:false}); fb(FU, 24.5, 23.6, 33.5, 26.2, 0, 2.6, fab, {name:'Sofa'}); fb(FU, 24.5, 33.4, 33.5, 36, 0, 2.6, fab, {name:'Sofa'}); fb(FU, 27, 28.9, 31, 30.9, 0, 1.4, wood);
+fb(FU, 3.5, 31, 14, 36, 2.3, 2.5, dark, {name:'Meeting table'}); fb(FU, 4, 31.5, 13.5, 35.5, 0, 2.3, dark);
+[[5,29.9],[8.75,29.9],[12.5,29.9],[5,37.1],[8.75,37.1],[12.5,37.1]].forEach(([x,z]) => fb(FU, x-0.8, z-0.8, x+0.8, z+0.8, 0, 3, '#2F3B33', {name:'Chair'}));
+[[2,11.5],[9.5,11.5],[2,19],[9.5,19]].forEach(([x,z]) => { fb(FU, x, z, x+5, z+2.5, 0, 2.5, '#D9D4C7', {name:'Desk'}); fb(FU, x+1.8, z+2.8, x+3.2, z+4.2, 0, 3.2, '#2F3B33'); });
+fb(FU, 3, 1.5, 9, 4, 0, 2.5, '#D9D4C7', {name:'Desk'});
+fb(FU, 52, 44.5, 57.5, 51.2, 0, 2, bed, {name:'Bed'}); fb(FU, 50, 22, 55.5, 28.7, 0, 2, bed, {name:'Bed'});
+fb(FU, 27, 46, 40, 52, 0, 2.6, fab, {name:'Sectional'});
+fb(FV, 50, 20.5, 55.5, 27.2, 10, 12, bed, {name:'Bed'}); fb(FV, 21.5, 23.5, 28, 29.5, 10, 12, bed, {name:'Bed'});
+fb(FV, 28, 40, 34, 46, 12.4, 12.6, wood, {name:'Terrace table'}); fb(FV, 28.5, 40.5, 33.5, 45.5, 10, 12.4, wood);
 G.furn0.visible = G.furn1.visible = false;
 
 // ---------- ui: rooms list ----------
 const roomsEl = document.getElementById('rooms');
-const area = r => Math.round(rectsOf(r).reduce((s, q) => s + (q[2]-q[0])*(q[3]-q[1]), 0) - (r.hole ? (r.hole[2]-r.hole[0])*(r.hole[3]-r.hole[1]) : 0));
+const area = r => Math.round(rectsOf(r).reduce((s, q) => s + ((q[2]-q[0])*KX - T)*((q[3]-q[1])*KZ - T), 0) - (r.hole ? (r.hole[2]-r.hole[0])*KX*(r.hole[3]-r.hole[1])*KZ : 0));
+const FT = 0.3048, m1 = ft => (ft*FT).toFixed(2), m2 = sqft => (sqft*FT*FT).toFixed(1);
+const dimsFt = rm => rm.dims ? rm.dims.split(' x ').map(Number) : [(rm.r[2]-rm.r[0])*KX - T, (rm.r[3]-rm.r[1])*KZ - T].map(v => Math.round(v*2)/2);
+const sqftOf = rm => rm.dims ? dimsFt(rm)[0]*dimsFt(rm)[1] : area(rm);
 [['Main level', r => r.f===0 && !r.out], ['Upper level', r => r.f===1 && !r.out], ['Basement', r => r.f===-1], ['Outside', r => r.out]].forEach(([h, fn]) => {
   const sec = document.createElement('div'); sec.innerHTML = `<h2>${h}</h2><ul></ul>`;
   ROOMS.filter(r => fn(r) && !r.mini).forEach(rm => { const li = document.createElement('li'); const b = document.createElement('button');
-    b.innerHTML = `${rm.name}<span>${rm.dims ? rm.dims : rm.out ? '' : '~' + area(rm) + ' sq ft'}</span>`; b.onclick = () => select(rm, true); rm.btn = b; li.appendChild(b); sec.querySelector('ul').appendChild(li); });
+    b.innerHTML = `${rm.name}<span>${rm.out && !rm.dims ? '' : (rm.dims ? '' : '~') + m2(sqftOf(rm)) + ' m²'}</span>`; b.onclick = () => select(rm, true); rm.btn = b; li.appendChild(b); sec.querySelector('ul').appendChild(li); });
   roomsEl.appendChild(sec);
 });
 
@@ -547,10 +556,10 @@ function select(rm, fly) {
   if (!rm) { panel.hidden = true; updateLabels(); return; }
   rm.meshes.forEach(m => { m.material.color.set(rm.floor).lerp(SEL, 0.45); if (m.userData.invisible) m.material.opacity = 0.35; });
   rm.label.classList.add('sel'); rm.btn?.classList.add('on'); updateLabels();
-  const w = Math.round(rm.r[2]-rm.r[0]), d = Math.round(rm.r[3]-rm.r[1]);
+  const [w, d] = dimsFt(rm);
   panel.querySelector('.fl').textContent = (rm.out ? 'Outside' : LEVEL[rm.f]) + (rm.id === 'terrace' ? ' | upper level' : '');
   panel.querySelector('h2').textContent = rm.name;
-  panel.querySelector('.size').textContent = rm.dims ? `Floor plan: ${rm.dims} ft` : rm.out ? '' : `About ${w} x ${d} ft (no size on the floor plan)`;
+  panel.querySelector('.size').textContent = rm.out && !rm.dims ? '' : (rm.dims ? 'Floor plan: ' : 'About ') + `${m1(w)} x ${m1(d)} m | ${m2(sqftOf(rm))} m² | ${w} x ${d} ft | ${Math.round(sqftOf(rm))} sq ft` + (rm.dims ? '' : ' (estimate, no size on the floor plan)');
   panel.querySelector('.desc').textContent = rm.desc;
   const idea = panel.querySelector('.idea'); idea.hidden = !rm.idea; idea.textContent = rm.idea ? 'Could work as: ' + rm.idea : '';
   const wb = panel.querySelector('.watch'); wb.hidden = rm.t == null || !videoOK; wb.textContent = `Watch in the tour at ${fmt(rm.t || 0)}`; wb.onclick = () => playAt(rm.t);
@@ -565,7 +574,8 @@ function select(rm, fly) {
     else if (rm.f === 0) { if (view === 'u' || view === 'b') setView('all'); }
     else if (view === 'g' || view === 'b') setView(rm.out ? 'all' : 'u');
     const [cx, cz] = rm.lbl || [(rm.r[0]+rm.r[2])/2, (rm.r[1]+rm.r[3])/2];
-    flyTo(new THREE.Vector3(cx, groupOf(rm).position.y + (YARD.includes(rm.id) ? 0 : FY[rm.f]), cz), YARD.includes(rm.id) ? 130 : 78);
+    const yd = YARD.includes(rm.id);
+    flyTo(new THREE.Vector3(cx*(yd ? 1 : KX), groupOf(rm).position.y + (yd ? 0 : FY[rm.f]), cz*(yd ? 1 : KZ)), YARD.includes(rm.id) ? 130 : 78);
   }
 }
 panel.querySelector('.x').onclick = () => { select(null); updateLabels(); };
@@ -629,7 +639,7 @@ document.getElementById('walk').onclick = () => plc.lock();
 plc.addEventListener('lock', () => {
   walking = true; saved = {p:camera.position.clone(), t:orbit.target.clone(), v:view};
   orbit.enabled = false; setView('all'); G.roof.visible = false; walkFloor = 0;
-  camera.position.set(24.4, 5.5, -4); camera.lookAt(24.4, 5.5, 20);
+  camera.position.set(22.7, 5.5, -4); camera.lookAt(22.7, 5.5, 20);
   document.getElementById('walkhint').hidden = false; document.getElementById('cross').hidden = false; select(null);
 });
 plc.addEventListener('unlock', () => {
@@ -638,7 +648,7 @@ plc.addEventListener('unlock', () => {
 });
 addEventListener('keydown', e => { keys[e.code] = true; if (walking && e.code === 'KeyF') {
   walkFloor = walkFloor === 0 ? 1 : walkFloor === 1 ? -1 : 0; G.fb.visible = walkFloor === -1;
-  if (walkFloor === 1) camera.position.set(39.6, 15.5, 31.5); else if (walkFloor === -1) camera.position.set(30, -2.5, 34); else camera.position.set(30, 5.5, 30); } });
+  if (walkFloor === 1) camera.position.set(36.8, 15.5, 29.9); else if (walkFloor === -1) camera.position.set(28, -2.5, 33); else camera.position.set(28, 5.5, 28.5); } });
 addEventListener('keyup', e => keys[e.code] = false);
 
 // ---------- export ----------
