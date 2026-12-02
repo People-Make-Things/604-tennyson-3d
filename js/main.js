@@ -277,7 +277,7 @@ async function start() {
   function updateLabels() {
     const on = $('#tLabels').checked, roof = G.roof.visible;
     ROOMS.forEach(rm => { if (!rm.lblObj) return;
-      const covered = (view === 'all' && rm.f === 0 && !rm.out) || (roof && !rm.out) || (rm.mini && view !== 'g' && view !== 'u');
+      const covered = (view === 'all' && rm.f === 0 && !rm.out) || (roof && !rm.out) || (rm.mini && view !== 'g' && view !== 'u' && view !== 'b') || (rm.f === -1 && view !== 'b');
       let o = rm.lblObj.parent, shown = true; while (o) { if (!o.visible) shown = false; o = o.parent; }
       rm.lblObj.visible = !walking && shown && on && (!covered || rm === selected); });
     labels.filter(l => l.element.classList.contains('street')).forEach(l => l.visible = on && !walking);
