@@ -12,7 +12,7 @@ export function buildSite(B) {
   const G = 'garden';
   // ground: one big lawn, with streets, sidewalks, curbs and parkways laid on top
   // the ground leaves a gap over the basement, so the basement stair opens onto the basement and not onto lawn
-  { const [hx0, hz0, hx1, hz1] = [3.0, 25.3, 42.85, 41.2];
+  { const [hx0, hz0, hx1, hz1] = [3.0, 19.6, 42.85, 41.2];
     B.box(G, 'grass', -600, -600, 700, hz0, GY - 0.4, GY); B.box(G, 'grass', -600, hz1, 700, 700, GY - 0.4, GY);
     B.box(G, 'grass', -600, hz0, hx0, hz1, GY - 0.4, GY); B.box(G, 'grass', hx1, hz0, 700, hz1, GY - 0.4, GY); }
   const road = (x0, z0, x1, z1, y = 0.02) => B.box(G, 'asphalt', x0, z0, x1, z1, GY - 0.2, GY - 0.45 + y);

@@ -350,7 +350,8 @@ function buildFixtures(B) {
     const X0 = sx(41), X1 = sx(44.5), Z0 = sz(20.6), Z1 = sz(30.8), d = (Z1 - Z0) / 14;
     for (let i = 0; i < 14; i++) {
       const z = Z0 + i * d, y = (i + 1) * 10 / 14;
-      B.box(F0, 'paint', X0 + 0.04, z, X1, z + d, 0, y - 0.12);
+      B.box(F0, 'paint', X0 + 0.04, z, X1, z + 0.06, y - 10 / 14, y - 0.12);   // riser
+      if (i >= 2) B.box(F0, 'paint', sx(40.9) - T / 2, z, sx(40.9) + T / 2, z + d, 0, y - 0.12);   // closed wall under the stair, open above with balusters
       B.box(F0, 'stair', X0, z - 0.06, X1, z + d, y - 0.12, y);
       B.box(F0, 'woodtrim', X0 - 0.14, z + d / 2 - 0.04, X0 - 0.06, z + d / 2 + 0.04, y, y + 2.9);
     }
@@ -363,7 +364,7 @@ function buildFixtures(B) {
   }
   // basement stair: 10 steps behind the main stair, going down toward the front
   {
-    const X0 = sx(41), X1 = sx(44.5), Za = sz(38.9), Zb = sz(31.6), d = (Za - Zb) / 10;
+    const X0 = sx(41), X1 = sx(44.5), Za = sz(30.8), Zb = sz(21), d = (Za - Zb) / 10;   // under the main stair, top at the stair hall door
     for (let i = 0; i < 10; i++) { const z = Za - (i + 1) * d, y = -(i + 1) * 0.8; B.box(FB, 'foundation', X0, z, X1, z + d, -8, y - 0.1); B.box(FB, 'stair', X0, z, X1, z + d + 0.05, y - 0.1, y); }
   }
   // living room fireplace on the back wall, den stone fireplace on the entry wall

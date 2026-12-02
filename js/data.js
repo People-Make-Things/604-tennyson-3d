@@ -10,7 +10,7 @@ const C = { wall:'paint', den:'paneling', bathG:'paintGreen', half:'paintGrey', 
 export const YARD = ['front', 'garden', 'side'];
 const RAW_ROOMS = [
  // ground floor
- {id:'living',f:0,r:[17.7,20.6,44.9,41.1],dims:'22 x 19',name:'Living room',floor:C.oak,hole:[40.9,31.6,44.6,38.9],lbl:[30,30],
+ {id:'living',f:0,r:[17.7,20.6,40.9,41.1],dims:'22 x 19',name:'Living room',floor:C.oak,lbl:[30,30],
   desc:'Largest room on the main level. Fireplace on the back wall, the stair up along the east wall with the basement stair behind it. Double doors to the dining room, a door to the den and a door to the family room.',
   idea:'Living room / lounge', imgs:['z07','z08','v018','v019','v056'], t:16},
  {id:'entry',f:0,r:[20.7,15.4,28.1,20.6],name:'Entry',floor:C.oak,
@@ -36,8 +36,8 @@ const RAW_ROOMS = [
  {id:'family',f:0,r:[24.4,41.1,44.9,57.7],dims:'19 x 15.5',name:'Family room',floor:C.oak,
   desc:'Back room with a beamed ceiling and French doors to the back steps and garden. The roof terrace sits on top of it.',
   idea:'Team lounge', imgs:['z11','v090','v092','v094'], t:88},
- {id:'bstair',f:0,r:[40.9,31.6,44.9,38.9],name:'Basement stair',floor:C.oak,mini:true,nofloor:true,
-  desc:'Stair down to the basement, closed off behind a wall with a door at its top end.',imgs:[],t:null},
+ {id:'mstair',f:0,r:[40.9,20.6,44.9,30.8],name:'Stairs',floor:C.oak,mini:true,nofloor:true,desc:'Main stair up to the bedrooms, open to the living room above a closed side wall. The basement stair runs underneath it.',imgs:['z07'],t:null},
+ {id:'vest',f:0,r:[40.9,30.8,44.9,41.1],name:'Stair hall',floor:C.oak,mini:true,desc:'Short hall behind the door next to the stair: basement stair door on the left, family room door on the right, bedroom hall straight on.',imgs:[],t:null},
  {id:'hall',f:0,r:[44.9,31.6,51.8,41.1],name:'Hall',floor:C.oak,
   desc:'Small hall off the living room that links the two main-level bedrooms and the full bath. Has a linen closet.', imgs:[], t:null},
  {id:'clH',f:0,r:[49.1,38.2,51.8,41.1],name:'Closet',floor:C.oak,mini:true,desc:'Hall closet.',imgs:[],t:null},
@@ -65,6 +65,7 @@ const RAW_ROOMS = [
  {id:'bathU',f:1,r:[31.5,20.6,38.3,27],name:'Full bath (upstairs)',floor:C.tileWhite,
   desc:'Tub with hand shower under the roof slope, cast-iron wall sink and toilet. Between the two upstairs bedrooms.', imgs:['z10','v151','v153'], t:146},
  // basement
+ {id:'bsdown',f:-1,r:[40.9,20.6,44.9,26.9],name:'Basement stair',floor:C.slab,wall:C.cwall,mini:true,desc:'Bottom of the basement stair, under the main stair.',imgs:[],t:null},
  {id:'base',f:-1,r:[3.5,26.9,45.8,43.1],dims:'39 x 15',name:'Unfinished basement',floor:C.slab,wall:C.cwall,lbl:[24,35],
   desc:'Unfinished basement under the living and dining rooms. The stair comes down from behind the main stair in the living room. Where it sits under the house is read from the plan, which draws it apart from the other levels.', imgs:[], t:null},
  // outside
@@ -88,18 +89,18 @@ const RAW_ROOMS = [
   desc:'Off-street parking and a stepping-stone side path. Listing mentions a Tesla charger on site. Which side the driveway is on is an estimate.', imgs:['v174','v178'], t:166},
 ];
 const RAW_OPEN = [
- [0,'h',38.9,42.9,2.6,'cdoor'],
+ [0,'v',40.9,25.7,10.2,'gap'], [0,'v',40.9,33,2.8,'door'], [0,'h',30.8,42.75,2.6,'cdoor'], [-1,'h',26.9,42.9,4,'gap'],
  // ground: doors and openings
  [0,'h',15.4,24.4,6.2,'front'], [0,'h',20.6,24.4,5,'open'], [0,'v',20.7,18,2.2,'door'], [0,'v',17.7,12.5,2.8,'door'], [0,'v',17.7,23.5,2.8,'door'],
  [0,'v',17.7,33,5,'open'], [0,'h',27.5,12.4,2.6,'door'], [0,'h',10.8,2.7,2.6,'door'], [0,'v',14.2,3.4,2.2,'door'], [0,'v',14.2,7.3,2.2,'door'],
  [0,'h',39.7,15.5,3.4,'open'], [0,'h',39.7,3,3.4,'open'], [0,'v',0,37.8,3,'door'], [0,'h',52.1,12.45,10.5,'gap'], [0,'h',58.5,13.5,3,'door'],
- [0,'v',17.7,43.3,2.6,'door'], [0,'v',24.4,43.3,2.6,'door'], [0,'h',41.1,39.8,3,'door'], [0,'h',57.7,34.4,4.5,'french'],
+ [0,'v',17.7,43.3,2.6,'door'], [0,'v',24.4,43.3,2.6,'door'], [0,'h',41.1,42.9,2.6,'door'], [0,'h',57.7,34.4,4.5,'french'],
  [0,'v',44.9,40,2.2,'open'], [0,'v',51.8,36.4,2.4,'door'], [0,'h',31.6,46.6,2.8,'door'], [0,'h',41.1,46.9,2.8,'door'],
  [0,'h',51.8,51.8,4.5,'french'], [0,'h',31.6,56.6,7,'open'], [0,'v',58.4,43.3,2.4,'door'], [0,'v',49.1,39.6,2.2,'door'], [0,'v',24.4,53,3,'win'],
  // ground: windows
  [0,'h',0,7,4,'win'], [0,'v',0,2.6,2.4,'win'], [0,'v',0,6.8,2.4,'win'],
  [0,'v',0,12.5,3,'win'], [0,'v',0,17.5,3,'win'], [0,'v',0,22.5,3,'win'], [0,'v',0,31,3,'win'], [0,'v',0,34.5,2.4,'win'], [0,'v',0,46,4,'win'],
- [0,'h',20.6,32,4,'win'], [0,'h',20.6,37,3,'win'], [0,'h',20.6,41.5,3,'win'],
+ [0,'h',20.6,32,4,'win'], [0,'h',20.6,37,3,'win'], [0,'h',20.6,42.9,2.6,'win'],
  [0,'h',16.5,53,4,'win'], [0,'v',61.4,21,3,'win'], [0,'v',61.4,26.5,3,'win'], [0,'v',61.4,37.5,2.4,'win'], [0,'v',61.4,48,3,'win'],
  [0,'h',57.7,27.5,3,'win'], [0,'h',57.7,41.5,3,'win'], [0,'v',44.9,54.5,2.6,'win'], [0,'h',58.5,9.5,2.6,'win'], [0,'h',52.1,3.5,3,'win'],
  // upstairs
