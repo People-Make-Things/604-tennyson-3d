@@ -289,6 +289,15 @@ function wallLine(B, f, kind, at, a0, a1, inset, wallKey) {
         L(k, os - 0.3, os, side, side + sd * 0.06, 0, sp.head + 0.05); L(k, oe, oe + 0.3, side, side + sd * 0.06, 0, sp.head + 0.05);
         L(k, os - 0.3, oe + 0.3, side, side + sd * 0.06, sp.head, sp.head + 0.4);
       }
+      // outside doors other than the front door: a closed wood door with four raised panels and a brass knob
+      if (o.type === 'door' && ext) {
+        const w0 = at - dir * 0.1, w1 = at - dir * 0.24, inset = 0.35, mid = (os + oe) / 2;
+        L('cabinet', os + 0.04, oe - 0.04, w0, w1, 0, sp.head);
+        for (const [a0, a1] of [[os + inset, mid - 0.12], [mid + 0.12, oe - inset]]) for (const [b0, b1] of [[0.6, 3.0], [3.4, sp.head - 0.5]]) {
+          L('cabinet', a0, a1, w0, w0 + dir * 0.05, b0, b1); L('cabinet', a0, a1, w1, w1 - dir * 0.05, b0, b1);
+        }
+        L('metal', oe - 0.4, oe - 0.25, w0, w0 + dir * 0.14, 3.1, 3.4);
+      }
     }
   }
 }
