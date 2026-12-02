@@ -36,8 +36,8 @@ const RAW_ROOMS = [
  {id:'family',f:0,r:[24.4,41.1,44.9,57.7],dims:'19 x 15.5',name:'Family room',floor:C.oak,
   desc:'Back room with a beamed ceiling and French doors to the back steps and garden. The roof terrace sits on top of it.',
   idea:'Team lounge', imgs:['z11','v090','v092','v094'], t:88},
- {id:'mstair',f:0,r:[40.9,20.6,44.9,30.8],name:'Stairs',floor:C.oak,mini:true,nofloor:true,desc:'Main stair up to the bedrooms, open to the living room above a closed side wall. The basement stair runs underneath it.',imgs:['z07'],t:null},
- {id:'vest',f:0,r:[40.9,30.8,44.9,41.1],name:'Stair hall',floor:C.oak,mini:true,desc:'Short hall behind the door next to the stair: basement stair door on the left, family room door on the right, bedroom hall straight on.',imgs:[],t:null},
+ {id:'mstair',f:0,r:[40.9,20.6,44.9,34.5],name:'Stairs',floor:C.oak,mini:true,nofloor:true,desc:'Main stair up to the bedrooms, open to the living room above a closed side wall. The basement stair runs underneath it.',imgs:['z07'],t:null},
+ {id:'vest',f:0,r:[40.9,34.5,44.9,41.1],name:'Stair hall',floor:C.oak,mini:true,desc:'Short hall behind the door next to the stair: basement stair door on the left, family room door on the right, bedroom hall straight on.',imgs:[],t:null},
  {id:'hall',f:0,r:[44.9,31.6,51.8,41.1],name:'Hall',floor:C.oak,
   desc:'Small hall off the living room that links the two main-level bedrooms and the full bath. Has a linen closet.', imgs:[], t:null},
  {id:'clH',f:0,r:[49.1,38.2,51.8,41.1],name:'Closet',floor:C.oak,mini:true,desc:'Hall closet.',imgs:[],t:null},
@@ -51,7 +51,7 @@ const RAW_ROOMS = [
   desc:'Main-level front corner bedroom with a wall of closets. The photo match is a best guess from the tour order.', imgs:['z13'], t:112},
  {id:'clF',f:0,r:[51.8,31.6,61.4,34.2],name:'Closet',floor:C.oak,mini:true,desc:'Front bedroom closets.',imgs:[],t:null},
  // upstairs
- {id:'landing',f:1,r:[38.3,20.6,44.9,33.5],name:'Stair landing',floor:C.oak,hole:[40.9,20.6,44.6,30.8],lbl:[39.6,31.9],
+ {id:'landing',f:1,r:[38.3,20.6,44.9,33.5],name:'Stair landing',floor:C.oak,hole:[40.9,22.5,44.6,32.7],lbl:[39.6,31.9],
   desc:'Top of the stair. Doors to both bedrooms, the bath and the roof terrace.', imgs:['v140','v128','v124'], t:122},
  {id:'bedR',f:1,r:[17.4,20.6,31.5,33.5],more:[[17.4,12.5,28.1,20.6],[31.5,27,38.3,33.5]],dims:'18 x 18',name:'Large bedroom',floor:C.oak,lbl:[25,26],
   desc:'Largest bedroom, on the Webster St side under the roof. Three walk-in closets and a dormer window to the front.',
@@ -89,7 +89,7 @@ const RAW_ROOMS = [
   desc:'Off-street parking and a stepping-stone side path. Listing mentions a Tesla charger on site. Which side the driveway is on is an estimate.', imgs:['v174','v178'], t:166},
 ];
 const RAW_OPEN = [
- [0,'v',40.9,25.7,10.2,'gap'], [0,'v',40.9,33,2.8,'door'], [0,'h',30.8,42.75,2.6,'cdoor'], [-1,'h',26.9,42.9,4,'gap'],
+ [0,'v',40.9,27.6,10.2,'gap'], [0,'v',40.9,37,2.8,'door'], [0,'h',34.5,42.75,2.6,'cdoor'], [-1,'h',26.9,42.9,4,'gap'],
  // ground: doors and openings
  [0,'h',15.4,24.4,6.2,'front'], [0,'h',20.6,24.4,5,'open'], [0,'v',20.7,18,2.2,'door'], [0,'v',17.7,12.5,2.8,'door'], [0,'v',17.7,23.5,2.8,'door'],
  [0,'v',17.7,33,5,'open'], [0,'h',27.5,12.4,2.6,'door'], [0,'h',10.8,2.7,2.6,'door'], [0,'v',14.2,3.4,2.2,'door'], [0,'v',14.2,7.3,2.2,'door'],
@@ -100,7 +100,7 @@ const RAW_OPEN = [
  // ground: windows
  [0,'h',0,7,4,'win'], [0,'v',0,2.6,2.4,'win'], [0,'v',0,6.8,2.4,'win'],
  [0,'v',0,12.5,3,'win'], [0,'v',0,17.5,3,'win'], [0,'v',0,22.5,3,'win'], [0,'v',0,31,3,'win'], [0,'v',0,34.5,2.4,'win'], [0,'v',0,46,4,'win'],
- [0,'h',20.6,32,4,'win'], [0,'h',20.6,37,3,'win'], [0,'h',20.6,42.9,2.6,'win'],
+ [0,'h',20.6,31,8,'win'],
  [0,'h',16.5,53,4,'win'], [0,'v',61.4,21,3,'win'], [0,'v',61.4,26.5,3,'win'], [0,'v',61.4,37.5,2.4,'win'], [0,'v',61.4,48,3,'win'],
  [0,'h',57.7,27.5,3,'win'], [0,'h',57.7,41.5,3,'win'], [0,'v',44.9,54.5,2.6,'win'], [0,'h',58.5,9.5,2.6,'win'], [0,'h',52.1,3.5,3,'win'],
  // upstairs

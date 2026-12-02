@@ -347,7 +347,7 @@ function buildFixtures(B) {
   const F0 = 'f0', F1 = 'f1', FB = 'fb';
   // main stair: 14 steps on the east side of the living room, rising toward the back
   {
-    const X0 = sx(41), X1 = sx(44.5), Z0 = sz(20.6), Z1 = sz(30.8), d = (Z1 - Z0) / 14;
+    const X0 = sx(41), X1 = sx(44.5), Z0 = sz(22.5), Z1 = sz(32.7), d = (Z1 - Z0) / 14;
     for (let i = 0; i < 14; i++) {
       const z = Z0 + i * d, y = (i + 1) * 10 / 14;
       B.box(F0, 'paint', X0 + 0.04, z, X1, z + 0.06, y - 10 / 14, y - 0.12);   // riser
@@ -359,16 +359,23 @@ function buildFixtures(B) {
     B.obox(F0, 'woodtrim', X0 - 0.1, 5 + 3, (Z0 + Z1) / 2, 0.2, 0.22, L, 0, -Math.atan2(10, Z1 - Z0), 0);
     B.box(F0, 'woodtrim', X0 - 0.25, Z0 - 0.15, X0 + 0.05, Z0 + 0.15, 0, 3.6);
     // landing rail around the stair opening upstairs
-    B.box(F1, 'woodtrim', sx(40.75), sz(20.8), sx(40.9), Z1, 12.8, 13);
-    for (let z = sz(20.8) + 0.3; z < Z1; z += 0.45) B.box(F1, 'woodtrim', sx(40.8), z - 0.03, sx(40.86), z + 0.03, 10, 12.8);
+    B.box(F1, 'woodtrim', sx(40.75), Z0, sx(40.9), Z1, 12.8, 13);
+    for (let z = Z0 + 0.3; z < Z1; z += 0.45) B.box(F1, 'woodtrim', sx(40.8), z - 0.03, sx(40.86), z + 0.03, 10, 12.8);
   }
   // basement stair: 10 steps behind the main stair, going down toward the front
   {
-    const X0 = sx(41), X1 = sx(44.5), Za = sz(30.8), Zb = sz(21), d = (Za - Zb) / 10;   // under the main stair, top at the stair hall door
+    const X0 = sx(41), X1 = sx(44.5), Za = sz(34.5), Zb = sz(24.5), d = (Za - Zb) / 10;   // under the main stair, top at the stair hall door
     for (let i = 0; i < 10; i++) { const z = Za - (i + 1) * d, y = -(i + 1) * 0.8; B.box(FB, 'foundation', X0, z, X1, z + d, -8, y - 0.1); B.box(FB, 'stair', X0, z, X1, z + d + 0.05, y - 0.1, y); }
   }
   // living room fireplace on the back wall, den stone fireplace on the entry wall
-  bx(F0, 'sash', 29.1, 39.4, 33.5, 40.95, 0, 4.6); bx(F0, 'firebox', 30.3, 39.3, 32.3, 39.45, 0.2, 3); bx(F0, 'woodtrim', 28.8, 39.2, 33.8, 41, 4.55, 4.75);
+  // living room: fireplace on the back wall near the stair end, wood mantel and light surround
+  bx(F0, 'woodtrim', 34.1, 40.45, 38.5, 40.95, 0, 4.8); bx(F0, 'sash', 34.6, 40.35, 38, 40.45, 0, 4.0); bx(F0, 'firebox', 35.4, 40.28, 37.2, 40.36, 0.2, 3.0);
+  bx(F0, 'woodtrim', 33.8, 40.15, 38.8, 41, 4.75, 4.95);
+  // built-in bookcase in the corner left of the stair
+  bx(F0, 'woodtrim', 40.0, 20.75, 40.9, 22.35, 0, 7.0); bx(F0, 'cabinet', 39.95, 20.95, 40.9, 22.15, 0.3, 6.7);
+  for (let k = 1; k < 5; k++) bx(F0, 'woodtrim', 39.95, 20.95, 40.9, 22.15, 0.3 + k * 1.3, 0.38 + k * 1.3);
+  // door to the stair hall, standing open into the living room
+  { const zx = sz(37) + 2.8 * KZ / 2, wx = sx(40.9) - T / 2; B.box(F0, 'sash', wx - 2.6, zx - 0.16, wx - 0.05, zx - 0.02, 0, 6.9); B.box(F0, 'metal', wx - 2.4, zx - 0.28, wx - 2.25, zx - 0.16, 3.0, 3.3); }
   bx(F0, 'stone', 15.7, 16.4, 17.55, 20.4, 0, 5.2); bx(F0, 'firebox', 15.55, 17.5, 15.72, 19.3, 0.2, 2.8);
   // den built-ins along the dining room wall
   for (const [a, b] of [[13.2, 16.9], [0.6, 10.9]]) { bx(F0, 'paneling', a, 26.4, b, 27.3, 0, 7.2); for (let k = 1; k < 5; k++) bx(F0, 'woodtrim', a, 26.2, b, 26.45, k * 1.6, k * 1.6 + 0.12); }
