@@ -162,7 +162,7 @@ async function start() {
         k.userData.room = rm; k.userData.invisible = true; k.visible = false; grp.add(k); floorMeshes.push(k); return k; });
     } else {
       const fr = rects.flatMap((q, i) => i === 0 && rm.hole ? holeRects(q, rm.hole) : [q]);
-      rm.meshes = fr.map(r => floorBox(grp, rm, r, rm.f === 1 ? 0.9 : 0.3, rm.mini ? 0.02 : 0));
+      rm.meshes = rm.nofloor ? [] : fr.map(r => floorBox(grp, rm, r, rm.f === 1 ? 0.9 : 0.3, rm.mini ? 0.02 : 0));
       rm.hi = fr.map(r => { const k = new THREE.Mesh(boxGeo, hiMat); k.scale.set(Math.max(0.1, r[2] - r[0] - 0.4), 0.02, Math.max(0.1, r[3] - r[1] - 0.4)); k.position.set((r[0] + r[2]) / 2, FY[rm.f] + 0.06, (r[1] + r[3]) / 2); k.visible = false; k.renderOrder = 2; grp.add(k); return k; });
     }
     const div = document.createElement('div');

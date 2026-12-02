@@ -280,7 +280,7 @@ function wallLine(B, f, kind, at, a0, a1, inset, wallKey) {
       windowAssembly(B, group, kind, at, dir, os, oe, y0, sp.sill, sp.head, ext && !(f === 1 && outline), inTrim, o.type);
       if (f === 1 && outline && ext) appliedWindow(B, kind, at + dir * 0.035, dir, os, oe, y0 + sp.sill, y0 + sp.head);
     }
-    if (!sp.glass && isFirst && (o.type === 'door' || o.type === 'front')) {
+    if (!sp.glass && isFirst && (o.type === 'door' || o.type === 'front' || o.type === 'cdoor')) {
       const os = Math.max(a0, o.c - o.w / 2), oe = Math.min(a1, o.c + o.w / 2);
       const L = (k, q0, q1, w0, w1, b, t) => wallBox(B, group, kind, k, q0, q1, w0, w1, y0 + b, y0 + t);
       for (const side of [at + dir * 0.0, at - dir * T]) {
@@ -290,7 +290,7 @@ function wallLine(B, f, kind, at, a0, a1, inset, wallKey) {
         L(k, os - 0.3, oe + 0.3, side, side + sd * 0.06, sp.head, sp.head + 0.4);
       }
       // outside doors other than the front door: a closed wood door with four raised panels and a brass knob
-      if (o.type === 'door' && ext) {
+      if ((o.type === 'door' && ext) || o.type === 'cdoor') {
         const w0 = at - dir * 0.1, w1 = at - dir * 0.24, inset = 0.35, mid = (os + oe) / 2;
         L('cabinet', os + 0.04, oe - 0.04, w0, w1, 0, sp.head);
         for (const [a0, a1] of [[os + inset, mid - 0.12], [mid + 0.12, oe - inset]]) for (const [b0, b1] of [[0.6, 3.0], [3.4, sp.head - 0.5]]) {
@@ -365,10 +365,6 @@ function buildFixtures(B) {
   {
     const X0 = sx(41), X1 = sx(44.5), Za = sz(38.9), Zb = sz(31.6), d = (Za - Zb) / 10;
     for (let i = 0; i < 10; i++) { const z = Za - (i + 1) * d, y = -(i + 1) * 0.8; B.box(FB, 'foundation', X0, z, X1, z + d, -8, y - 0.1); B.box(FB, 'stair', X0, z, X1, z + d + 0.05, y - 0.1, y); }
-    B.box(F0, 'woodtrim', sx(40.75), Zb, sx(40.9), Za, 2.8, 3.0);
-    B.box(F0, 'woodtrim', sx(40.75), Zb - 0.15, X1 + 0.2, Zb, 2.8, 3.0);
-    for (let x = sx(40.9) + 0.3; x < X1 + 0.1; x += 0.45) B.box(F0, 'woodtrim', x - 0.03, Zb - 0.1, x + 0.03, Zb - 0.04, 0, 2.8);
-    for (let z = Zb + 0.3; z < Za; z += 0.45) B.box(F0, 'woodtrim', sx(40.8), z - 0.03, sx(40.86), z + 0.03, 0, 2.8);
   }
   // living room fireplace on the back wall, den stone fireplace on the entry wall
   bx(F0, 'sash', 29.1, 39.4, 33.5, 40.95, 0, 4.6); bx(F0, 'firebox', 30.3, 39.3, 32.3, 39.45, 0.2, 3); bx(F0, 'woodtrim', 28.8, 39.2, 33.8, 41, 4.55, 4.75);

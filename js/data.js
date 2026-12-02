@@ -36,6 +36,8 @@ const RAW_ROOMS = [
  {id:'family',f:0,r:[24.4,41.1,44.9,57.7],dims:'19 x 15.5',name:'Family room',floor:C.oak,
   desc:'Back room with a beamed ceiling and French doors to the back steps and garden. The roof terrace sits on top of it.',
   idea:'Team lounge', imgs:['z11','v090','v092','v094'], t:88},
+ {id:'bstair',f:0,r:[40.9,31.6,44.9,38.9],name:'Basement stair',floor:C.oak,mini:true,nofloor:true,
+  desc:'Stair down to the basement, closed off behind a wall with a door at its top end.',imgs:[],t:null},
  {id:'hall',f:0,r:[44.9,31.6,51.8,41.1],name:'Hall',floor:C.oak,
   desc:'Small hall off the living room that links the two main-level bedrooms and the full bath. Has a linen closet.', imgs:[], t:null},
  {id:'clH',f:0,r:[49.1,38.2,51.8,41.1],name:'Closet',floor:C.oak,mini:true,desc:'Hall closet.',imgs:[],t:null},
@@ -86,6 +88,7 @@ const RAW_ROOMS = [
   desc:'Off-street parking and a stepping-stone side path. Listing mentions a Tesla charger on site. Which side the driveway is on is an estimate.', imgs:['v174','v178'], t:166},
 ];
 const RAW_OPEN = [
+ [0,'h',38.9,42.9,2.6,'cdoor'],
  // ground: doors and openings
  [0,'h',15.4,24.4,6.2,'front'], [0,'h',20.6,24.4,5,'open'], [0,'v',20.7,18,2.2,'door'], [0,'v',17.7,12.5,2.8,'door'], [0,'v',17.7,23.5,2.8,'door'],
  [0,'v',17.7,33,5,'open'], [0,'h',27.5,12.4,2.6,'door'], [0,'h',10.8,2.7,2.6,'door'], [0,'v',14.2,3.4,2.2,'door'], [0,'v',14.2,7.3,2.2,'door'],
