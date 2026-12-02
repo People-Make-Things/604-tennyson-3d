@@ -133,11 +133,12 @@ const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
 // x = 0 is the wall facing Webster St (corner side).
 const FY = {'-1':-8, 0:0, 1:10};
 const EAVE_F = 12, EAVE_B = 34, RIDGE_Z = 23, KNEE = 4.5, PITCH = 0.65, FLAT = 8.5;
-const DORMERS = [[26.6, 12.5], [41.6, 14.2], [53, 16.9]]; // [x centre, front wall z]
+const DORMERS = [[26.6, 12.5], [53, 16.9]]; // [x centre, front wall z]
 const hU = (z, x) => {
   let h = Math.min(FLAT, KNEE + PITCH*Math.min(z - EAVE_F, EAVE_B - z));
   if (x != null && z < 19 && DORMERS.some(([c]) => Math.abs(x - c) < 2.6)) h = Math.max(h, 7.4);
-  if (x != null && z > 26 && x > 38 && x < 45.2) h = Math.max(h, 8.2); // shed dormer over the terrace door
+  if (x != null && z > 26 && x > 38 && x < 45.2) h = Math.max(h, 8.2);
+// shed dormer over the terrace door
   return Math.max(0.5, h);
 };
 const HFN = {'-1':() => 7.6, 0:() => 9, 1:hU};
@@ -189,16 +190,16 @@ const ROOMS = [
  // upstairs
  {id:'landing',f:1,r:[38.3,20.3,44.9,33.5],name:'Stair landing',floor:C.oak,hole:[40.9,20.6,44.6,30.8],lbl:[39.6,31.9],
   desc:'Top of the stair. Doors to both bedrooms, the bath and the roof terrace.', imgs:['v140','v128','v124'], t:122},
- {id:'bedR',f:1,r:[17.4,20.3,38.3,33.5],more:[[17.4,12.5,34.6,20.3]],dims:'18 x 18',name:'Large bedroom',floor:C.oak,lbl:[28,26],
+ {id:'bedR',f:1,r:[17.4,20.3,31.5,33.5],more:[[17.4,12.5,28.1,20.3],[31.5,27,38.3,33.5]],dims:'18 x 18',name:'Large bedroom',floor:C.oak,lbl:[25,26],
   desc:'Largest bedroom, on the Webster St side under the roof. Three walk-in closets and a dormer window to the front.',
   imgs:['z14','v137','v142','v138','v141'], t:134},
  {id:'wicA',f:1,r:[17.4,28.6,24.4,33.5],name:'WIC',floor:C.oak,mini:true,desc:'Walk-in closet.',imgs:[],t:null},
  {id:'wicB',f:1,r:[17.4,12.5,24.4,19.1],name:'WIC',floor:C.oak,mini:true,desc:'Walk-in closet.',imgs:[],t:null},
- {id:'wicC',f:1,r:[28.9,12.5,34.6,17.3],name:'WIC',floor:C.oak,mini:true,desc:'Walk-in closet.',imgs:[],t:null},
+ {id:'wicC',f:1,r:[24.4,12.5,28.1,16],name:'WIC',floor:C.oak,mini:true,desc:'Walk-in closet.',imgs:[],t:null},
  {id:'bedL',f:1,r:[44.9,16.9,61.4,33.5],dims:'15 x 15',name:'Corner bedroom',floor:C.oak,
   desc:'Upstairs bedroom on the northeast corner with a walk-in closet and a front dormer. No clear photo of this room in the tour.', imgs:[], t:null},
  {id:'wicL',f:1,r:[55.1,28.3,61.4,33.5],name:'WIC',floor:C.oak,mini:true,desc:'Walk-in closet.',imgs:[],t:null},
- {id:'bathU',f:1,r:[34.6,14.2,44.9,20.3],name:'Full bath (upstairs)',floor:C.tileWhite,
+ {id:'bathU',f:1,r:[31.5,20.3,38.3,27],name:'Full bath (upstairs)',floor:C.tileWhite,
   desc:'Tub with hand shower under the roof slope, cast-iron wall sink and toilet. Between the two upstairs bedrooms.', imgs:['z10','v151','v153'], t:146},
  // basement
  {id:'base',f:-1,r:[5.6,26.9,44.6,41.9],dims:'39 x 15',name:'Unfinished basement',floor:C.slab,wall:C.cwall,lbl:[24,34],
@@ -206,8 +207,6 @@ const ROOMS = [
  // outside
  {id:'porch',f:0,r:[17.7,9.5,28.1,15.4],name:'Front porch',floor:C.brick,out:true,lbl:[22.9,11.5],
   desc:'Brick porch at the end of the front walk, tucked next to the gabled den wing. The main door (red, with glass side panels) is straight ahead. A second door on the right side goes into the den.', imgs:['z01','v014','v016'], t:10},
- {id:'cover',f:0,r:[28.1,12.5,38.3,20.6],name:'Covered area',floor:C.brick,out:true,
-  desc:'Open area in front of the living room windows, under the upstairs bedroom. The floor plan shows it as outside space with no door.', imgs:[], t:null},
  {id:'patio',f:0,r:[44.9,51.8,56.1,57.3],name:'Patio',floor:C.brick,out:true,
   desc:'Small patio outside the back bedroom French doors.', imgs:[], t:null},
  {id:'stoopF',f:0,r:[31.4,57.7,37.4,62.4],name:'Back steps',floor:C.brick,out:true,
@@ -243,9 +242,9 @@ const OPEN = [
  [0,'h',16.5,53,4,'win'], [0,'v',61.4,21,3,'win'], [0,'v',61.4,26.5,3,'win'], [0,'v',61.4,37.5,2.4,'win'], [0,'v',61.4,48,3,'win'],
  [0,'h',57.7,27.5,3,'win'], [0,'h',57.7,41.5,3,'win'], [0,'v',44.9,54.5,2.6,'win'], [0,'h',57.3,9.5,2.6,'win'], [0,'h',52.1,3.5,3,'win'],
  // upstairs
- [1,'h',33.5,40.6,3.2,'french'], [1,'v',44.9,31.8,2.6,'door'], [1,'v',38.3,29.4,2.6,'door'], [1,'h',20.3,39.6,2.4,'door'],
- [1,'h',20.3,26,17.2,'gap'], [1,'h',28.3,57.5,2.2,'door'], [1,'h',28.6,21,2.2,'door'], [1,'h',19.1,21,2.2,'door'], [1,'h',17.3,31.7,2.2,'door'],
- [1,'h',12.5,26.6,3.6,'win'], [1,'h',14.2,41.6,2.6,'win'], [1,'h',16.9,53,3.6,'win'],
+ [1,'h',33.5,40.6,3.2,'french'], [1,'v',44.9,31.8,2.6,'door'], [1,'v',38.3,29.4,2.6,'door'], [1,'v',38.3,23.5,2.4,'door'],
+ [1,'h',20.3,22.75,10.7,'gap'], [1,'v',31.5,30.25,6.5,'gap'], [1,'h',20.3,30,2.4,'win'], [1,'h',20.3,35,2.4,'win'], [1,'h',20.3,42.6,2.4,'win'], [1,'h',28.3,57.5,2.2,'door'], [1,'h',28.6,21,2.2,'door'], [1,'h',19.1,21,2.2,'door'], [1,'h',16,26.3,2.2,'door'],
+ [1,'h',12.5,26.6,3.6,'win'], [1,'h',16.9,53,3.6,'win'],
  [1,'v',17.4,23.5,2.6,'win'], [1,'v',61.4,21,3,'win'], [1,'v',61.4,25.5,3,'win'], [1,'h',33.5,27,3,'win'], [1,'h',33.5,50,3,'win'],
 ];
 
@@ -403,7 +402,7 @@ box(F0, 52.1, 38.7, 59, 40.9, 0, 1.8, W, {name:'Tub'});
 box(F0, 59.6, 36.6, 61.2, 38.3, 0, 1.4, W, {name:'Toilet'}); box(F0, 60.6, 36.8, 61.2, 38.1, 1.4, 2.8, W);
 box(F0, 54, 34.4, 55.6, 35.1, 0, 2.9, W, {name:'Pedestal sink'});
 // upstairs bath
-box(F1, 34.9, 14.5, 37, 20, 10, 11.7, W, {name:'Tub'}); box(F1, 42.7, 18.4, 44.6, 20, 10, 11.4, W, {name:'Toilet'}); box(F1, 39.3, 14.4, 40.9, 15, 12.4, 13.2, W, {name:'Wall sink'});
+box(F1, 31.8, 20.6, 36.8, 22.8, 10, 11.7, W, {name:'Tub'}); box(F1, 36.4, 24.8, 38, 26.6, 10, 11.4, W, {name:'Toilet'}); box(F1, 31.9, 24.4, 32.5, 26, 12.4, 13.2, W, {name:'Wall sink'});
 // roof terrace: railing and the deck structure on the family room roof
 const rail = '#F4F2EC';
 box(F1, 24.4, 54.6, 44.9, 54.8, 10, 13.2, rail); box(F1, 24.4, 33.5, 24.6, 54.8, 10, 13.2, rail); box(F1, 44.7, 33.5, 44.9, 54.8, 10, 13.2, rail);
@@ -428,15 +427,16 @@ function slabZ(x0, x1, z0, z1, material, lift = 0, th = 0.45, ry = RY) { // ridg
 }
 // upper level: gable roof, ridge parallel to Tennyson, three front dormers
 const XL = 16.8, XR = 62;
-const frontEave = x => x > 44.9 ? 15.9 : 11.5;
+const frontEave = x => x > 44.9 ? 15.9 : x > 28.1 ? 19.4 : 11.5;
 const DORM_BACK = 19.2;
-const cuts = [XL, ...DORMERS.flatMap(([c]) => [c-3, c+3]), 44.9, XR].sort((a,b) => a-b);
+const cuts = [XL, ...DORMERS.flatMap(([c]) => [c-3, c+3]), 28.1, 44.9, XR].sort((a,b) => a-b);
 for (let i = 0; i < cuts.length-1; i++) {
   const a = cuts[i], b = cuts[i+1], m = (a+b)/2; if (b - a < 0.05) continue;
   const d = DORMERS.find(([c]) => Math.abs(m - c) < 3);
   if (d) { if (d[1] - frontEave(m) > 0.5) slabZ(a, b, frontEave(m), d[1]); slabZ(a, b, DORM_BACK, RIDGE_Z); }
   else slabZ(a, b, frontEave(m), RIDGE_Z);
 }
+box(G.roof, 28.1, 20.15, 44.9, 20.45, 18.4, RY(20.3)-0.15, '#EEEDE6', {name:'Upper front wall'});
 slabZ(XL, 37.8, RIDGE_Z, EAVE_B+1); slabZ(45.4, XR, RIDGE_Z, EAVE_B+1); slabZ(37.8, 45.4, RIDGE_Z, 26);
 DORMERS.forEach(([c, zf]) => {
   box(G.roof, c-3.25, zf, c-2.95, DORM_BACK, 13, 17.5, '#EEEDE6'); box(G.roof, c+2.95, zf, c+3.25, DORM_BACK, 13, 17.5, '#EEEDE6');
@@ -466,7 +466,7 @@ low(44.9, 33.5, 62, 52.4, 'Bedroom wing roof'); low(17.4, 8.9, 28.4, 12.5, 'Entr
 slabZ(4.5, 8, 41.5, 45, glassMat, 9.65, 0.12, () => 0); slabZ(10.5, 14, 41.5, 45, glassMat, 9.65, 0.12, () => 0);
 box(G.roof, 15.8, 16.6, 17.4, 20, 9.6, 22, '#8C5A46', {name:'Chimney'});
 // porch posts and steps
-[[27.8,9.8],[28.6,13],[37.8,13]].forEach(([x,z]) => box(F0, x-0.3, z-0.3, x+0.3, z+0.3, 0, 9.1, '#2F5D50', {name:'Porch post'}));
+[[27.8,9.8]].forEach(([x,z]) => box(F0, x-0.3, z-0.3, x+0.3, z+0.3, 0, 9.1, '#2F5D50', {name:'Porch post'}));
 box(F0, 19.4, 6.6, 27.6, 9.5, -0.6, -0.15, C.brick, {name:'Porch steps'}); box(F0, 19.4, 8, 27.6, 9.5, -0.15, 0, C.brick);
 G.roof.visible = false;
 
@@ -502,7 +502,7 @@ const tree = (x, z, h, kind) => {
 };
 tree(-16,104,70,'redwood'); tree(-4,112,62,'redwood'); tree(56,110,66,'redwood'); tree(78,-26,60,'redwood');
 tree(-14,-22,18,'maple'); tree(48,-18,24,'oak'); tree(-24,64,26,'oak'); tree(72,86,30,'oak'); tree(12,-16,14,'maple'); tree(-26,20,34,'oak');
-[[-4,-6],[-6,4],[42,6],[52,8],[-6,24],[64,26]].forEach(([x,z]) => leaf(x, 1.6, z, 2.2, '#5F7F45'));
+[[-4,-6],[-6,4],[33,17.5],[39,17.5],[52,8],[-6,24],[64,26]].forEach(([x,z]) => leaf(x, 1.6, z, 2.2, '#5F7F45'));
 ROOMS.filter(r => YARD.includes(r.id)).forEach(rm => {
   const [x0,z0,x1,z1] = rm.r;
   const m = box(GD, x0, z0, x1, z1, -0.31, -0.29, rm.floor, {material:new THREE.MeshStandardMaterial({color:rm.floor, transparent:true, opacity:0}), cast:false, name:rm.name});
@@ -522,7 +522,7 @@ box(FU, 3.5, 31, 14, 36, 2.3, 2.5, dark, {name:'Meeting table'}); box(FU, 4, 31.
 box(FU, 3, 1.5, 9, 4, 0, 2.5, '#D9D4C7', {name:'Desk'});
 box(FU, 52, 44.5, 57.5, 51.2, 0, 2, bed, {name:'Bed'}); box(FU, 50, 22, 55.5, 28.7, 0, 2, bed, {name:'Bed'});
 box(FU, 27, 46, 40, 52, 0, 2.6, fab, {name:'Sectional'});
-box(FV, 50, 20.5, 55.5, 27.2, 10, 12, bed, {name:'Bed'}); box(FV, 25.5, 24.5, 32, 30.5, 10, 12, bed, {name:'Bed'});
+box(FV, 50, 20.5, 55.5, 27.2, 10, 12, bed, {name:'Bed'}); box(FV, 21.5, 23.5, 28, 29.5, 10, 12, bed, {name:'Bed'});
 box(FV, 28, 40, 34, 46, 12.4, 12.6, wood, {name:'Terrace table'}); box(FV, 28.5, 40.5, 33.5, 45.5, 10, 12.4, wood);
 G.furn0.visible = G.furn1.visible = false;
 

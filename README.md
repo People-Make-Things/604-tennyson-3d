@@ -8,7 +8,7 @@ A browser 3D model of 604 Tennyson Ave, Palo Alto, CA 94301, on the corner of Te
 
 | Part | Source | Accuracy |
 |-|-|-|
-| Outer walls (footprint) | City of Palo Alto building outline, via OpenStreetMap way 231878571 | Measured. 2,761 sq ft ground footprint, about 61 ft along Tennyson and 58 ft deep |
+| Outer walls (footprint) | City of Palo Alto building outline, via OpenStreetMap way 231878571 | Measured. 2,761 sq ft ground footprint, about 61 ft along Tennyson and 58 ft deep. The front of the living room sits about 12 ft behind that outline, per the floor plan |
 | Which way the house faces, corner side | Outline plus street data | Measured. Front faces Tennyson, the den wing faces Webster |
 | Roof shape, 3 front dormers, kitchen skylights, back balcony, wisteria spot | Esri World Imagery aerial photo (zoom 20), lined up with the outline | Read from the photo. Heights and pitch are estimates |
 | Rooms, sizes, doors, closets, stairs, upper level, roof terrace, basement | Listing floor plan by Blu Skye Media (`source/floor-plan/`), added Dec 1, 2026 | From the plan. The plan says its sizes are approximate. It is mirrored left to right and stretched about 6% so it fits the measured outline |
@@ -16,7 +16,7 @@ A browser 3D model of 604 Tennyson Ave, Palo Alto, CA 94301, on the corner of Te
 | Which photo belongs to which room | Tour video order + listing photos | Mostly clear; the front bedroom and upstairs bedroom photos are best guesses |
 | Driveway side | Not visible in any source | Guess |
 
-Version history: v1 (Nov 26) guessed the rooms from the video. v2 (Nov 26) moved the outer walls and roof onto the city outline and aerial photo. v3 (Dec 1) rebuilds every room from the listing floor plan: the upstairs is 2 bedrooms, a bath and a big roof terrace (not 3 bedrooms and a balcony), the main level has 3 bedrooms including the office, and the basement is new. Same day: the main door now faces the street at the end of the front walk (red door with glass side panels, from the listing photo), with the den's side door off the same porch. Earlier versions are kept as git tags `archive/before-footprint-rebuild-2026-11-26` and `archive/before-floor-plan-2026-12-01`.
+Version history: v1 (Nov 26) guessed the rooms from the video. v2 (Nov 26) moved the outer walls and roof onto the city outline and aerial photo. v3 (Dec 1) rebuilds every room from the listing floor plan: the upstairs is 2 bedrooms, a bath and a big roof terrace (not 3 bedrooms and a balcony), the main level has 3 bedrooms including the office, and the basement is new. Same day: the main door now faces the street at the end of the front walk (red door with glass side panels, from the listing photo), with the den's side door off the same porch. The old porch in front of the living room was removed (it does not exist), and the upstairs bedroom and bath now sit on the living room's front wall instead of hanging over that spot. Earlier versions are kept as git tags `archive/before-footprint-rebuild-2026-11-26` and `archive/before-floor-plan-2026-12-01`.
 
 ## Listing facts (Zillow, captured Nov 26, 2026)
 
