@@ -13,6 +13,7 @@ import { makeMaterials, neighborMats, pending } from './mats.js';
 import { buildHouse } from './house.js';
 import { buildSite, buildFence, loadTrees, buildNeighbors, buildGrass, buildLeaves, GY } from './site.js';
 import { buildIvy, buildPavilion } from './garden.js';
+import { buildSetups, buildGym, SETUPS, groupKey, furnList, GYM } from './setups.js';
 
 const $ = s => document.querySelector(s);
 const img = n => 'img/' + n + '.jpg';
@@ -125,20 +126,12 @@ async function start() {
   const floorRooms = [];
   buildHouse(B, floorRooms);
   buildSite(B);
-  // sample furniture: true size, placed in plan feet
-  {
-    const FU = 'furn0', FV = 'furn1';
-    const fu = (g, key, x0, z0, x1, z1, y0, y1) => { const cx = (x0 + x1) / 2 * KX, cz = (z0 + z1) / 2 * KZ, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2; B.box(g, key, cx - hx, cz - hz, cx + hx, cz + hz, y0, y1); };
-    fu(FU, 'bedding', 22, 24, 36, 36, 0.01, 0.04); fu(FU, 'fabric', 24.5, 23.6, 33.5, 26.2, 0, 2.6); fu(FU, 'fabric', 24.5, 33.4, 33.5, 36, 0, 2.6); fu(FU, 'furnWood', 27, 28.9, 31, 30.9, 0, 1.4);
-    fu(FU, 'furnDark', 3.5, 31, 14, 36, 2.3, 2.5); fu(FU, 'furnDark', 4, 31.5, 13.5, 35.5, 0, 2.3);
-    [[5, 29.9], [8.75, 29.9], [12.5, 29.9], [5, 37.1], [8.75, 37.1], [12.5, 37.1]].forEach(([x, z]) => fu(FU, 'fabric', x - 0.8, z - 0.8, x + 0.8, z + 0.8, 0, 3));
-    [[2, 11.5], [9.5, 11.5], [2, 19], [9.5, 19], [3, 1.5]].forEach(([x, z]) => { fu(FU, 'furnWood', x, z, x + 5, z + 2.5, 2.4, 2.5); fu(FU, 'furnDark', x + 1.8, z + 2.8, x + 3.2, z + 4.2, 0, 3.2); });
-    fu(FU, 'bedding', 52, 44.5, 57.5, 51.2, 0, 2); fu(FU, 'bedding', 50, 22, 55.5, 28.7, 0, 2); fu(FU, 'fabric', 27, 46, 40, 52, 0, 2.6);
-    fu(FV, 'bedding', 50, 20.5, 55.5, 27.2, 10, 12); fu(FV, 'bedding', 21.5, 23.5, 28, 29.5, 10, 12);
-    fu(FV, 'furnWood', 28, 40, 34, 46, 12.4, 12.6); fu(FV, 'furnWood', 28.5, 40.5, 33.5, 45.5, 10, 12.4);
-  }
+  // furniture setups: Jason's real furniture, one switchable layout per option, plus the outdoor gym
+  M.flag = new THREE.MeshStandardNodeMaterial({ color: '#3C3B6E', roughness: 1 });
+  M.bag = new THREE.MeshStandardNodeMaterial({ color: '#7A2A2A', roughness: 0.8 });
+  Object.keys(SETUPS).forEach(k => ['0', '1', 'b'].forEach(l => { const g = new THREE.Group(); g.name = groupKey(k, l); G[groupKey(k, l)] = g; (l === '0' ? G.f0 : l === '1' ? G.f1 : G.fb).add(g); }));
+  buildSetups(B); buildGym(B);
   B.build(G, M);
-  G.furn0.visible = G.furn1.visible = false;
   buildFence(G.garden, M);
   buildGrass(G.garden); buildLeaves(G.garden); buildIvy(G.garden); buildPavilion(G.garden, M);
 
@@ -173,6 +166,7 @@ async function start() {
     else lbl.position.set(cx, rm.out && rm.f === 0 && rm.id !== 'porch' ? GY + 1 : FY[rm.f] + (rm.out ? 1 : 1.2), cz);
     grp.add(lbl); labels.push(lbl); rm.label = div; rm.lblObj = lbl;
   }
+  { const d = document.createElement('div'); d.className = 'lbl out'; d.textContent = 'Outdoor gym'; const l = new CSS2DObject(d); l.position.set(GYM.x, GY + 1, GYM.z); G.garden.add(l); labels.push(l); }
   { const st = (t, x, z) => { const d = document.createElement('div'); d.className = 'lbl out street'; d.textContent = t; const l = new CSS2DObject(d); l.position.set(x, GY, z); G.garden.add(l); labels.push(l); };
     st('Tennyson Ave', 10, -58); st('Webster St', -66, 40); }
 
@@ -237,6 +231,7 @@ async function start() {
     panel.querySelector('h2').textContent = rm.name;
     panel.querySelector('.size').textContent = rm.out && !rm.dims ? '' : (rm.dims ? 'Floor plan: ' : 'About ') + `${m1(w)} x ${m1(d)} m | ${m2(sqftOf(rm))} m² | ${w} x ${d} ft | ${Math.round(sqftOf(rm))} sq ft` + (rm.dims ? '' : ' (estimate, no size on the floor plan)');
     panel.querySelector('.desc').textContent = rm.desc;
+    panel.querySelector('.furn').textContent = furnList(setup, rm);
     const idea = panel.querySelector('.idea'); idea.hidden = !rm.idea; idea.textContent = rm.idea ? 'Could work as: ' + rm.idea : '';
     const wb = panel.querySelector('.watch'); wb.hidden = rm.t == null || !videoOK; wb.textContent = `Watch in the tour at ${fmt(rm.t || 0)}`; wb.onclick = () => playAt(rm.t);
     const ph = panel.querySelector('.photos'); ph.innerHTML = '';
@@ -287,7 +282,15 @@ async function start() {
   document.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { const s = SHOTS[b.dataset.shot]; if (b.dataset.shot !== 'aerial') setRoof(true); setView('all'); fly = { t0: performance.now(), p0: camera.position.clone(), q0: orbit.target.clone(), p1: new THREE.Vector3(...s.pos), q1: new THREE.Vector3(...s.tgt), fov0: camera.fov, fov1: s.fov }; });
   $('#tRoof').onchange = () => setView(view);
   $('#tLabels').onchange = updateLabels;
-  $('#tFurn').onchange = e => { G.furn0.visible = G.furn1.visible = e.target.checked; };
+  let setup = null;
+  function setSetup(k) {
+    setup = SETUPS[k] ? k : null;
+    Object.keys(SETUPS).forEach(key => ['0', '1', 'b'].forEach(l => G[groupKey(key, l)].visible = key === setup));
+    document.querySelectorAll('[data-setup]').forEach(b => b.classList.toggle('on', (b.dataset.setup || '') === (setup || '')));
+    $('#setupText').textContent = setup ? SETUPS[setup].text : 'No furniture shown.';
+    if (selected) select(selected);
+  }
+  document.querySelectorAll('[data-setup]').forEach(b => b.onclick = () => setSetup(b.dataset.setup));
   $('#tGarden').onchange = () => setView(view);
 
   // picking
@@ -325,8 +328,8 @@ async function start() {
     if (walkFloor === 1) camera.position.set(36.8, 0, 29.9); else if (walkFloor === -1) camera.position.set(28, 0, 33); else camera.position.set(28, 0, 28.5); } });
   addEventListener('keyup', e => keys[e.code] = false);
 
-  setView('all');
-  window.__api = { setView, setTime, select: id => select(ROOMS.find(r => r.id === id), true), camera, orbit, G, scene, renderer, aoPass, sun, treesReady,
+  setView('all'); setSetup(params.get('setup') || 'b5');
+  window.__api = { setView, setSetup, setTime, select: id => select(ROOMS.find(r => r.id === id), true), camera, orbit, G, scene, renderer, aoPass, sun, treesReady,
     shot: k => { const s = SHOTS[k]; camera.position.set(...s.pos); orbit.target.set(...s.tgt); camera.fov = s.fov; camera.updateProjectionMatrix(); orbit.update(); } };
 
   status('Loading textures');

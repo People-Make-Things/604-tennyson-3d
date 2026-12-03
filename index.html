@@ -49,6 +49,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #panel h2{margin:2px 0 4px;font-size:21px;line-height:1.15}
 #panel .size{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
 #panel .desc{margin:0 0 10px}
+#panel .furn{margin:0 0 10px;font-size:13px;background:#fff;padding:8px 10px;border-radius:7px}
+#panel .furn:empty{display:none}
+.seg.setup{grid-template-columns:1fr 1fr}.seg.setup button:last-child{grid-column:span 2}.opt{font-size:11.5px;color:var(--muted);margin:6px 0 4px}
 #panel .idea{margin:0 0 12px;padding:8px 10px;background:#fff;border-left:3px solid var(--accent);font-size:13.5px}
 #panel .watch{font:inherit;font-size:12.5px;border:0;background:var(--ink);color:#fff;border-radius:7px;padding:8px 10px;cursor:pointer;margin-bottom:12px}
 #panel .photos{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -108,8 +111,25 @@ dialog form button{font:inherit;border:0;border-radius:6px;padding:6px 10px;back
   <div class="toggles">
     <label><input type="checkbox" id="tRoof" checked> Roof</label>
     <label><input type="checkbox" id="tLabels"> Room names</label>
-    <label><input type="checkbox" id="tFurn"> Sample furniture</label>
     <label><input type="checkbox" id="tGarden" checked> Garden</label>
+  </div>
+  <div>
+    <p class="cap">Furniture setup</p>
+    <div class="seg setup" role="group" aria-label="Furniture setup">
+      <button data-setup="b6">6 beds</button><button data-setup="a5">5 beds A</button><button data-setup="b5">5 beds B</button><button data-setup="b4">4 beds</button><button data-setup="">None</button>
+    </div>
+    <p id="setupText" class="opt"></p>
+    <details class="facts"><summary>Furniture sizes used</summary><ul>
+      <li>Queen bed frame 202 x 151 cm (5), top 66 cm high</li>
+      <li>Full bed frame 189 x 136 cm (1)</li>
+      <li>Nightstand 40 x 30 cm (5)</li>
+      <li>Warehouse desk 152 x 76 cm (about 10) with a 70 x 70 cm chair</li>
+      <li>IKEA sit/stand desk 117 x 60 cm, IKEA desk 100 x 60 cm</li>
+      <li>Couch: size unknown, drawn 213 x 91 cm (2)</li>
+      <li>55 in TV, 123 cm wide (2)</li>
+      <li>US flag 305 x 183 cm</li>
+      <li>Outdoor gym in the back garden: punching bag on a frame, pull-up tower, 3 x 3 m mat</li>
+    </ul></details>
   </div>
   <div class="actions">
     <button id="walk" class="primary">Walk inside</button>
@@ -132,7 +152,7 @@ dialog form button{font:inherit;border:0;border-radius:6px;padding:6px 10px;back
 </nav>
 <aside id="panel" hidden aria-live="polite">
   <button class="x" aria-label="Close">&times;</button>
-  <p class="fl"></p><h2></h2><p class="size"></p><p class="desc"></p><p class="idea" hidden></p>
+  <p class="fl"></p><h2></h2><p class="size"></p><p class="desc"></p><p class="furn"></p><p class="idea" hidden></p>
   <button class="watch" hidden>Watch in the tour</button>
   <div class="photos"></div>
 </aside>

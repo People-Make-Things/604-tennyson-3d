@@ -23,6 +23,19 @@ A browser 3D model of 604 Tennyson Ave, Palo Alto, CA 94301, on the corner of Te
 
 Version history: v1 (Nov 26) guessed the rooms from the video. v2 (Nov 26) moved the outer walls and roof onto the city outline and aerial photo. v3 (Dec 1) rebuilds every room from the listing floor plan: the upstairs is 2 bedrooms, a bath and a big roof terrace (not 3 bedrooms and a balcony), the main level has 3 bedrooms including the office, and the basement is new. Same day: the main door now faces the street at the end of the front walk (red door with glass side panels, from the listing photo), with the den's side door off the same porch. The old porch in front of the living room was removed (it does not exist), and the upstairs bedroom and bath now sit on the living room's front wall instead of hanging over that spot. Later the same day the whole house was scaled down (x 0.93 along Tennyson, x 0.95 in depth) so the rooms match the sizes written on the floor plan, within about 1 ft. Before that, rooms were 1 to 2 ft too big each way, because the city outline follows the roof edge (eaves included), not the walls. Room sizes now show in meters and feet. Pre-rescale version: tag `archive/before-rescale-2026-12-01`. Earlier versions are kept as git tags `archive/before-footprint-rebuild-2026-11-26` and `archive/before-floor-plan-2026-12-01`.
 
+## Furniture setups (Dec 3, 2026)
+
+The textured model has a "Furniture setup" switch with four layouts built from Jason's real furniture (sizes from `~/Aside/documents/palo-alto-house-furniture/furniture-inventory.md`): 5 queen beds 202 x 151 cm, 1 full bed 189 x 136 cm, 5 nightstands 40 x 30 cm, about 10 warehouse desks 152 x 76 cm with 70 x 70 cm chairs, two IKEA desks (117 x 60 and 100 x 60 cm), 2 couches (size unknown, drawn 213 x 91 cm), 2 TVs 123 cm wide, the 305 x 183 cm flag. Code: `js/setups.js`. Click a room to see what is in it for the current setup. `?setup=b6|a5|b5|b4` picks one on load; `5 beds B` is the default.
+
+| Setup | Beds | Desks | Spare |
+|-|-|-|-|
+| 6 beds | 4 queens in the bedrooms, full bed in the office/bedroom, queen in the family room | den 4, dining 3, living room 3 | none |
+| 5 beds A | 4 queens in the bedrooms, full bed in the office/bedroom | den 4, family room 6 | 1 queen |
+| 5 beds B | 4 queens in the bedrooms, queen in the family room | den 5, office room 2, dining 3 | full bed |
+| 4 beds | 4 queens in the bedrooms, office/bedroom is a call room | den 4, family room 6 | 1 queen, full bed |
+
+The gym (punching bag on a frame, pull-up tower, 3 x 3 m mat) is outside in the back garden behind the patio in every setup. Spare beds are drawn stored in the basement. Furniture positions are suggestions; nothing here is measured on site.
+
 ## Listing facts (Zillow, captured Nov 26, 2026)
 
 - For rent: $12,000/month, deposit $12,000, available now
@@ -43,7 +56,7 @@ Version history: v1 (Nov 26) guessed the rooms from the video. v2 (Nov 26) moved
 
 | Path | What it is |
 |-|-|
-| `index.html` + `js/` + `assets/` | The textured model (Three.js WebGPU from a CDN, no build step) |
+| `index.html` + `js/` + `assets/` | The textured model (Three.js WebGPU from a CDN, no build step). `js/setups.js` holds the furniture setups and the outdoor gym |
 | `classic.html` | The simple model |
 | `img/` | Room photos. `z01`-`z14` are the Zillow listing photos, `v###` are frames from the tour video (the number is roughly the second in the video) |
 | `604-tennyson-house-tour.mp4` | The full house tour video (3:15) |
