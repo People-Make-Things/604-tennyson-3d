@@ -55,7 +55,7 @@ async function start() {
     hero: { pos: [58, 62, -118], tgt: [26, 5, 18], fov: 36 },
     aerial: { pos: [30, 230, -60], tgt: [30, 0, 30], fov: 38 },
     garden: { pos: [24, 3.4, 59.6], tgt: [12, 9.5, 112], fov: 64 },   // from the pergola across the lawn to the terrace (zillow-02)
-    rooms: { pos: [10, 135, -62], tgt: [10, 0, 30], fov: 40 },   // bedroom overview: main and upper level side by side
+    rooms: { pos: [18, 122, -52], tgt: [18, 0, 31], fov: 40 },   // bedroom overview: main and upper level side by side
   };
   const shot = SHOTS[params.get('shot')] || SHOTS.rooms;
   camera.position.set(...shot.pos); orbit.target.set(...shot.tgt); camera.fov = shot.fov; camera.updateProjectionMatrix();
