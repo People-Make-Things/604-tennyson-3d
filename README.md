@@ -86,3 +86,6 @@ Then open http://localhost:8000. Opening the file directly also works, but some 
 ## Credits
 
 Visual design, materials, trees and yard: Alex (604-tennyson-real). Textures: Poly Haven (CC0). Listing photos and video: Bin Zhou, Open Realty. Floor plan: Blu Skye Media (bsm.photos). Building outlines: OpenStreetMap contributors (ODbL), from City of Palo Alto data. Aerial imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics).
+
+## Bedroom view (Dec 9 2026)
+The page opens on the 5 bedrooms, numbered 1 to 5, with the main and upper level side by side and beds only. The sidebar lists the bedrooms; View, Furniture and All rooms are folded. `?shot=hero` opens the old whole-house view. Previous version: tag `archive/before-bedroom-view-2026-12-09`.
