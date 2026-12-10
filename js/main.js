@@ -55,7 +55,7 @@ async function start() {
     hero: { pos: [58, 62, -118], tgt: [26, 5, 18], fov: 36 },
     aerial: { pos: [30, 230, -60], tgt: [30, 0, 30], fov: 38 },
     garden: { pos: [24, 3.4, 59.6], tgt: [12, 9.5, 112], fov: 64 },   // from the pergola across the lawn to the terrace (zillow-02)
-    rooms: { pos: [52, 150, -78], tgt: [58, 0, 34], fov: 38 },   // bedroom overview: main and upper level side by side
+    rooms: { pos: [10, 135, -62], tgt: [10, 0, 30], fov: 40 },   // bedroom overview: main and upper level side by side
   };
   const shot = SHOTS[params.get('shot')] || SHOTS.rooms;
   camera.position.set(...shot.pos); orbit.target.set(...shot.tgt); camera.fov = shot.fov; camera.updateProjectionMatrix();
@@ -272,7 +272,7 @@ async function start() {
     if (dir.y < 0.55) { dir.y = 0.55; dir.normalize(); }
     fly = { t0: performance.now(), p0: camera.position.clone(), q0: orbit.target.clone(), p1: target.clone().add(dir.multiplyScalar(dist)), q1: target.clone() };
   }
-  let view = 'all'; const XOFF = 22, SIDE = 70;
+  let view = 'all'; const XOFF = 22, SIDE = -64;
   const roofOn = () => $('#tRoof').checked;
   function setRoof(on) { $('#tRoof').checked = on; setView(view); }
   function setView(v) {
@@ -281,7 +281,7 @@ async function start() {
     const side = v === 'beds';
     G.f0.visible = v === 'all' || v === 'x' || v === 'g' || side; G.f1.visible = v === 'all' || v === 'x' || v === 'u' || side; G.fb.visible = v !== 'u' && !side;
     const gOn = $('#tGarden').checked && v !== 'b'; G.garden.visible = gOn; G.trees.visible = G.nb.visible = gOn && !side;
-    G.f1.position.set(side ? SIDE : 0, v === 'x' ? XOFF : side ? -FY[1] : 0, 0);
+    G.f1.position.set(side ? SIDE : 0, v === 'x' ? XOFF : side ? -6 : 0, 0);
     levelTags.forEach(l => l.visible = side && !walking);
     G.roof.position.y = v === 'x' ? XOFF * 2 : 0;
     G.roof.visible = roofOn() && (v === 'all' || v === 'x');
