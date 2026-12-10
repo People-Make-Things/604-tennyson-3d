@@ -16,7 +16,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#BFD0DC;color:var(--in
 #app canvas{display:block}
 .lbl{font:500 12px/1 "Schibsted Grotesk",sans-serif;color:var(--ink);background:rgba(250,250,247,.9);padding:5px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;transform:translateY(-6px);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .lbl.out{background:rgba(236,240,232,.86);color:#334036}
-.lbl.street{background:rgba(30,36,32,.55);color:#fff;letter-spacing:.04em;text-transform:uppercase;font-size:10.5px}
+.lbl.street,.lbl.lvl{background:rgba(30,36,32,.55);color:#fff;letter-spacing:.04em;text-transform:uppercase;font-size:10.5px}
 .lbl.sel{background:var(--accent);color:#fff}
 .lbl.mini{font-size:10px;padding:2px 5px;background:rgba(250,250,247,.72);color:var(--muted)}
 nav{position:fixed;left:14px;top:14px;bottom:14px;width:288px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:18px 16px 14px;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(20,30,25,.14)}
@@ -134,8 +134,9 @@ dialog form button{font:inherit;border:0;border-radius:6px;padding:6px 10px;back
       <div>
         <p class="cap">Floors</p>
         <div class="seg" role="group" aria-label="Floors">
+          <button data-view="beds" class="on">Side by side</button>
           <button data-view="all">Whole house</button>
-          <button data-view="x" class="on">Pulled apart</button>
+          <button data-view="x">Pulled apart</button>
           <button data-view="g">Main level</button>
           <button data-view="u">Upper level</button>
           <button data-view="b">Basement</button>

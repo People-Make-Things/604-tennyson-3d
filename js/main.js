@@ -55,7 +55,7 @@ async function start() {
     hero: { pos: [58, 62, -118], tgt: [26, 5, 18], fov: 36 },
     aerial: { pos: [30, 230, -60], tgt: [30, 0, 30], fov: 38 },
     garden: { pos: [24, 3.4, 59.6], tgt: [12, 9.5, 112], fov: 64 },   // from the pergola across the lawn to the terrace (zillow-02)
-    rooms: { pos: [12, 118, -62], tgt: [24, 14, 30], fov: 38 },   // bedroom overview, floors pulled apart
+    rooms: { pos: [52, 150, -78], tgt: [58, 0, 34], fov: 38 },   // bedroom overview: main and upper level side by side
   };
   const shot = SHOTS[params.get('shot')] || SHOTS.rooms;
   camera.position.set(...shot.pos); orbit.target.set(...shot.tgt); camera.fov = shot.fov; camera.updateProjectionMatrix();
@@ -179,6 +179,9 @@ async function start() {
     else lbl.position.set(cx, rm.out && rm.f === 0 && rm.id !== 'porch' ? GY + 1 : FY[rm.f] + (rm.out ? 1 : 1.2), cz);
     grp.add(lbl); labels.push(lbl); rm.label = div; rm.lblObj = lbl;
   }
+  // level names for the side-by-side view
+  const levelTags = [['Main level', G.f0, 0], ['Upper level', G.f1, FY[1]]].map(([t, g, y]) => { const d = document.createElement('div'); d.className = 'lbl out lvl'; d.textContent = t;
+    const l = new CSS2DObject(d); l.position.set(t === 'Main level' ? 28 : 40, y, -6); g.add(l); return l; });
   { const d = document.createElement('div'); d.className = 'lbl out gym'; d.textContent = 'Outdoor gym'; const l = new CSS2DObject(d); l.position.set(GYM.x, GY + 1, GYM.z); G.garden.add(l); labels.push(l); }
   { const st = (t, x, z) => { const d = document.createElement('div'); d.className = 'lbl out street'; d.textContent = t; const l = new CSS2DObject(d); l.position.set(x, GY, z); G.garden.add(l); labels.push(l); };
     st('Tennyson Ave', 10, -58); st('Webster St', -66, 40); }
@@ -269,15 +272,17 @@ async function start() {
     if (dir.y < 0.55) { dir.y = 0.55; dir.normalize(); }
     fly = { t0: performance.now(), p0: camera.position.clone(), q0: orbit.target.clone(), p1: target.clone().add(dir.multiplyScalar(dist)), q1: target.clone() };
   }
-  let view = 'all'; const XOFF = 22;
+  let view = 'all'; const XOFF = 22, SIDE = 70;
   const roofOn = () => $('#tRoof').checked;
   function setRoof(on) { $('#tRoof').checked = on; setView(view); }
   function setView(v) {
     view = v;
     document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-    G.f0.visible = v === 'all' || v === 'x' || v === 'g'; G.f1.visible = v === 'all' || v === 'x' || v === 'u'; G.fb.visible = v !== 'u';
-    const gOn = $('#tGarden').checked && v !== 'b'; G.garden.visible = G.trees.visible = G.nb.visible = gOn;
-    G.f1.position.y = v === 'x' ? XOFF : 0;
+    const side = v === 'beds';
+    G.f0.visible = v === 'all' || v === 'x' || v === 'g' || side; G.f1.visible = v === 'all' || v === 'x' || v === 'u' || side; G.fb.visible = v !== 'u' && !side;
+    const gOn = $('#tGarden').checked && v !== 'b'; G.garden.visible = gOn; G.trees.visible = G.nb.visible = gOn && !side;
+    G.f1.position.set(side ? SIDE : 0, v === 'x' ? XOFF : side ? -FY[1] : 0, 0);
+    levelTags.forEach(l => l.visible = side && !walking);
     G.roof.position.y = v === 'x' ? XOFF * 2 : 0;
     G.roof.visible = roofOn() && (v === 'all' || v === 'x');
     G.ceil.visible = (G.roof.visible && v === 'all') || walking;
@@ -297,7 +302,7 @@ async function start() {
   document.querySelectorAll('[data-time]').forEach(b => b.onclick = () => setTime(b.dataset.time));
   const flyShot = k => { const s = SHOTS[k]; fly = { t0: performance.now(), p0: camera.position.clone(), q0: orbit.target.clone(), p1: new THREE.Vector3(...s.pos), q1: new THREE.Vector3(...s.tgt), fov0: camera.fov, fov1: s.fov }; };
   document.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { setRoof(b.dataset.shot !== 'aerial'); setView('all'); flyShot(b.dataset.shot); });
-  $('#overview').onclick = () => { select(null); $('#tRoof').checked = false; setView('x'); flyShot('rooms'); };
+  $('#overview').onclick = () => { select(null); $('#tRoof').checked = false; setView('beds'); flyShot('rooms'); };
   $('#fold').onclick = () => { const f = $('#nav').classList.toggle('folded'); $('#fold').setAttribute('aria-expanded', String(!f)); $('#fold').setAttribute('aria-label', f ? 'Open the sidebar' : 'Fold the sidebar'); };
   if (innerWidth < 760) $('#fold').click();
   $('#tRoof').onchange = () => setView(view);
@@ -348,7 +353,7 @@ async function start() {
     if (walkFloor === 1) camera.position.set(36.8, 0, 29.9); else if (walkFloor === -1) camera.position.set(28, 0, 33); else camera.position.set(28, 0, 28.5); } });
   addEventListener('keyup', e => keys[e.code] = false);
 
-  if (params.has('shot')) { $('#tRoof').checked = true; setView('all'); } else setView('x');
+  if (params.has('shot')) { $('#tRoof').checked = true; setView('all'); } else setView('beds');
   setSetup(params.has('setup') ? params.get('setup') : 'beds');
   window.__api = { setView, setSetup, setTime, select: id => select(ROOMS.find(r => r.id === id), true), camera, orbit, G, scene, renderer, aoPass, sun, treesReady,
     shot: k => { const s = SHOTS[k]; camera.position.set(...s.pos); orbit.target.set(...s.tgt); camera.fov = s.fov; camera.updateProjectionMatrix(); orbit.update(); } };
