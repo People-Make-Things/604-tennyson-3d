@@ -6,6 +6,7 @@ export const DIMS = { // [length, width] in ft
   queen: [6.63, 4.96], full: [6.21, 4.46], stand: [1.31, 0.98], desk: [5, 2.5], chair: [2.3, 2.3],
   relatera: [3.85, 1.97], linnmon: [3.28, 1.97], couch: [7, 3], tv: [4.04, 0.6], table: [6, 3.3], flag: [10, 6] };
 export const SETUPS = {
+  beds: { name: 'Beds only', text: 'A queen bed in each of the 4 bedrooms and the full bed in the office / bedroom.' },
   b6: { name: '6 beds', text: 'All 6 beds in use: 4 queens in the 4 bedrooms, the full bed in the office/bedroom, 1 queen in the family room. Desks: den 4, dining 3, living room 3. The living room keeps 2 couches and the TV. Nothing spare.' },
   a5: { name: '5 beds A', text: '5 beds: 4 queens in the bedrooms, the full bed in the office/bedroom (with the IKEA sit/stand desk). Desks: den 4, family room 6. Dining room stays a dining room, living room stays a lounge. 1 queen spare, stored in the basement.' },
   b5: { name: '5 beds B', text: '5 beds: 4 queens in the bedrooms, 1 queen in the family room. Office wing at the front with its own door: den 5 desks, office room 2, dining room 3. The full bed is spare, stored in the basement.' },
@@ -47,7 +48,7 @@ export function buildSetups(B) {
     const w = along === 'x' ? 7 : 3, d = along === 'x' ? 3 : 7;
     bx(g, 'fabric', cx, cz, w, d, y, y + 1.5);
     bx(g, 'fabric', along === 'x' ? cx : cx + back * 1.25, along === 'x' ? cz + back * 1.25 : cz, along === 'x' ? 7 : 0.5, along === 'x' ? 0.5 : 7, y + 1.5, y + 2.7);
-    note(S, room, 'couch (size unknown, drawn 213 x 91 cm)');
+    note(S, room, 'couch');
   }
   function tv(S, room, g, cx, cz, along, y = 0) {
     bx(g, 'furnDark', cx, cz, along === 'x' ? 4.04 : 0.6, along === 'x' ? 0.6 : 4.04, y, y + 2.3);
@@ -57,7 +58,7 @@ export function buildSetups(B) {
   function table(S, room, g, cx, cz, y = 0) {
     bx(g, 'furnWood', cx, cz, 6, 3.3, y + 2.3, y + 2.5); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => bx(g, 'furnWood', cx + a * 2.7, cz + b * 1.35, 0.25, 0.25, y, y + 2.3));
     [[-1.4, -2.8], [1.4, -2.8], [-1.4, 2.8], [1.4, 2.8]].forEach(([a, b]) => chair(g, cx + a, cz + b, y)); [[-4.15, 0], [4.15, 0]].forEach(([a, b]) => chairZ(g, cx + a, cz + b, y));
-    note(S, room, 'dining table 183 x 100 cm + 6 chairs (not on the inventory yet)');
+    note(S, room, 'dining table + 6 chairs');
   }
   function flag(S, room, g, cx, cz, y = 0) { bx(g, 'flag', cx, cz, 10, 0.1, y + 2, y + 8); note(S, room, 'US flag 305 x 183 cm on the wall'); }
   function spare(S, g, list) { list.forEach((kind, i) => { const [L, Wd] = DIMS[kind]; bx(g, 'furnDark', 9 + i * 7.5, 30.5, L, Wd, -8, -6.8); bx(g, 'bedding', 9 + i * 7.5, 30.5, L - 0.1, Wd - 0.1, -6.8, -5.8); note(S, 'base', 'spare ' + kind + ' bed, stored'); }); }
@@ -78,6 +79,8 @@ export function buildSetups(B) {
     flag(S, 'living', g, 22.5, 38.6);
   };
 
+  { const S = 'beds', g0 = groupKey(S, 0), g1 = groupKey(S, 1);
+    bedrooms4(S, g0, g1); bed(S, 'office', g0, 3.46, 5.1, 'x', 'full', -1); }
   { const S = 'b6', g0 = groupKey(S, 0), g1 = groupKey(S, 1);
     bedrooms4(S, g0, g1); bed(S, 'office', g0, 3.46, 5.1, 'x', 'full', -1); bed(S, 'family', g0, 38.1, 46.5, 'x', 'queen', +1);
     denOffice(S, g0); diningOffice(S, g0); [21, 26, 31].forEach(x => desk(S, 'living', g0, x, 35.5, 'x', -1));
@@ -112,5 +115,5 @@ export function furnList(setup, rm) {
   if (!setup) return '';
   const counts = {}; items.filter(i => i.S === setup && i.room === rm.id).forEach(i => counts[i.label] = (counts[i.label] || 0) + 1);
   const keys = Object.keys(counts); if (!keys.length) return '';
-  return 'In this setup: ' + keys.map(k => (counts[k] > 1 ? counts[k] + ' x ' : '') + k).join(' | ');
+  return 'Furniture: ' + keys.map(k => (counts[k] > 1 ? counts[k] + ' x ' : '') + k).join(' | ');
 }

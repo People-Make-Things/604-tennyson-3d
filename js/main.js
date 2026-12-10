@@ -20,6 +20,15 @@ const img = n => 'img/' + n + '.jpg';
 const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 const status = t => { const el = $('#loading p'); if (el) el.textContent = t; };
 const params = new URLSearchParams(location.search);
+// the 5 bedrooms, numbered for the team's picks
+const BEDS = [
+  { id: 'bedR', feat: '3 walk-in closets, dormer window', bath: 'Shares the upstairs full bath with bedroom 2.' },
+  { id: 'bedL', feat: 'Walk-in closet, corner room', bath: 'Shares the upstairs full bath with bedroom 1.' },
+  { id: 'bedF', feat: 'Wall of closets, windows on two sides', bath: 'Shares the main-level full bath with bedroom 4.' },
+  { id: 'bedB', feat: 'French doors to the patio', bath: 'Shares the main-level full bath with bedroom 3.' },
+  { id: 'office', feat: 'Bay window, own half bath, through the den', bath: 'Own half bath (toilet and sink). Shower in the main-level full bath.' },
+];
+BEDS.forEach((b, i) => { const rm = ROOMS.find(x => x.id === b.id); Object.assign(rm, { no: i + 1, feat: b.feat, bath: b.bath }); });
 
 async function start() {
   if (!navigator.gpu && !params.has('webgl')) status('WebGPU is not available here, falling back to WebGL 2.');
@@ -46,8 +55,9 @@ async function start() {
     hero: { pos: [58, 62, -118], tgt: [26, 5, 18], fov: 36 },
     aerial: { pos: [30, 230, -60], tgt: [30, 0, 30], fov: 38 },
     garden: { pos: [24, 3.4, 59.6], tgt: [12, 9.5, 112], fov: 64 },   // from the pergola across the lawn to the terrace (zillow-02)
+    rooms: { pos: [12, 118, -62], tgt: [24, 14, 30], fov: 38 },   // bedroom overview, floors pulled apart
   };
-  const shot = SHOTS[params.get('shot')] || SHOTS.hero;
+  const shot = SHOTS[params.get('shot')] || SHOTS.rooms;
   camera.position.set(...shot.pos); orbit.target.set(...shot.tgt); camera.fov = shot.fov; camera.updateProjectionMatrix();
 
   // ---------- sky and sun ----------
@@ -139,6 +149,7 @@ async function start() {
   const floorMeshes = [], labels = [];
   const boxGeo = new THREE.BoxGeometry(1, 1, 1);
   const hiMat = new THREE.MeshBasicNodeMaterial({ color: '#C8392F', transparent: true, opacity: 0.32, depthWrite: false });
+  const bedMat = new THREE.MeshBasicNodeMaterial({ color: '#E0A23A', transparent: true, opacity: 0.22, depthWrite: false });
   function floorBox(grp, rm, r, th, lift) {
     const m = new THREE.Mesh(boxGeo, M[rm.floor] || M.oak);
     m.scale.set(r[2] - r[0], th, r[3] - r[1]); m.position.set((r[0] + r[2]) / 2, FY[rm.f] - th / 2 + lift, (r[1] + r[3]) / 2);
@@ -156,17 +167,19 @@ async function start() {
     } else {
       const fr = rects.flatMap((q, i) => i === 0 && rm.hole ? holeRects(q, rm.hole) : [q]);
       rm.meshes = rm.nofloor ? [] : fr.map(r => floorBox(grp, rm, r, rm.f === 1 ? 0.9 : 0.3, rm.mini ? 0.02 : 0));
+      if (rm.no) rm.tint = fr.map(r => { const k = new THREE.Mesh(boxGeo, bedMat); k.scale.set(Math.max(0.1, r[2] - r[0] - 0.4), 0.02, Math.max(0.1, r[3] - r[1] - 0.4)); k.position.set((r[0] + r[2]) / 2, FY[rm.f] + 0.05, (r[1] + r[3]) / 2); k.renderOrder = 1; grp.add(k); return k; });
       rm.hi = fr.map(r => { const k = new THREE.Mesh(boxGeo, hiMat); k.scale.set(Math.max(0.1, r[2] - r[0] - 0.4), 0.02, Math.max(0.1, r[3] - r[1] - 0.4)); k.position.set((r[0] + r[2]) / 2, FY[rm.f] + 0.06, (r[1] + r[3]) / 2); k.visible = false; k.renderOrder = 2; grp.add(k); return k; });
     }
     const div = document.createElement('div');
-    div.className = 'lbl' + (rm.out ? ' out' : '') + (rm.mini ? ' mini' : ''); div.textContent = rm.name;
+    div.className = 'lbl' + (rm.out ? ' out' : '') + (rm.mini ? ' mini' : '') + (rm.no ? ' bed' : '');
+    if (rm.no) { const b = document.createElement('b'); b.textContent = rm.no; div.append(b, rm.name); } else div.textContent = rm.name;
     const lbl = new CSS2DObject(div);
     const [cx, cz] = rm.lbl || [(rm.r[0] + rm.r[2]) / 2, (rm.r[1] + rm.r[3]) / 2];
     if (yard) lbl.position.set(rm.id === 'front' ? 30 : rm.id === 'side' ? 69 : 24, GY + 1, rm.id === 'front' ? -22 : rm.id === 'side' ? 10 : 84);
     else lbl.position.set(cx, rm.out && rm.f === 0 && rm.id !== 'porch' ? GY + 1 : FY[rm.f] + (rm.out ? 1 : 1.2), cz);
     grp.add(lbl); labels.push(lbl); rm.label = div; rm.lblObj = lbl;
   }
-  { const d = document.createElement('div'); d.className = 'lbl out'; d.textContent = 'Outdoor gym'; const l = new CSS2DObject(d); l.position.set(GYM.x, GY + 1, GYM.z); G.garden.add(l); labels.push(l); }
+  { const d = document.createElement('div'); d.className = 'lbl out gym'; d.textContent = 'Outdoor gym'; const l = new CSS2DObject(d); l.position.set(GYM.x, GY + 1, GYM.z); G.garden.add(l); labels.push(l); }
   { const st = (t, x, z) => { const d = document.createElement('div'); d.className = 'lbl out street'; d.textContent = t; const l = new CSS2DObject(d); l.position.set(x, GY, z); G.garden.add(l); labels.push(l); };
     st('Tennyson Ave', 10, -58); st('Webster St', -66, 40); }
 
@@ -212,6 +225,10 @@ async function start() {
       b.innerHTML = `${rm.name}<span>${rm.out && !rm.dims ? '' : (rm.dims ? '' : '~') + m2(sqftOf(rm)) + ' m²'}</span>`; b.onclick = () => select(rm, true); rm.btn = b; li.appendChild(b); sec.querySelector('ul').appendChild(li); });
     roomsEl.appendChild(sec);
   });
+  const bedList = $('#bedList');
+  BEDS.forEach(b => { const rm = ROOMS.find(x => x.id === b.id); const li = document.createElement('li'); const bt = document.createElement('button');
+    bt.innerHTML = `<b class="no">${rm.no}</b><span class="t"><strong>${rm.name}</strong><small>${LEVEL[rm.f]} | ${m2(sqftOf(rm))} m² | ${Math.round(sqftOf(rm))} sq ft</small><small>${rm.feat}</small></span>`;
+    bt.onclick = () => select(rm, true); rm.card = bt; li.appendChild(bt); bedList.appendChild(li); });
   const panel = $('#panel');
   let selected = null;
   const lb = $('#lb'), vd = $('#vd'), video = vd.querySelector('video');
@@ -221,21 +238,21 @@ async function start() {
   function playAt(t) { vd.showModal(); video.currentTime = t; video.play().catch(() => {}); }
   vd.addEventListener('close', () => video.pause());
   function select(rm, fly) {
-    if (selected) { (selected.hi || selected.meshes || []).forEach(m => m.visible = false); selected.label.classList.remove('sel'); selected.btn?.classList.remove('on'); }
+    if (selected) { (selected.hi || selected.meshes || []).forEach(m => m.visible = false); selected.label.classList.remove('sel'); selected.btn?.classList.remove('on'); selected.card?.classList.remove('on'); }
     selected = rm;
     if (!rm) { panel.hidden = true; updateLabels(); return; }
     (rm.hi || rm.meshes).forEach(m => m.visible = true);
-    rm.label.classList.add('sel'); rm.btn?.classList.add('on'); updateLabels();
+    rm.label.classList.add('sel'); rm.btn?.classList.add('on'); rm.card?.classList.add('on'); updateLabels();
     const [w, d] = dimsFt(rm);
-    panel.querySelector('.fl').textContent = (rm.out ? 'Outside' : LEVEL[rm.f]) + (rm.id === 'terrace' ? ' | upper level' : '');
+    panel.querySelector('.fl').textContent = (rm.no ? 'Bedroom ' + rm.no + ' | ' : '') + (rm.out ? 'Outside' : LEVEL[rm.f]) + (rm.id === 'terrace' ? ' | upper level' : '');
     panel.querySelector('h2').textContent = rm.name;
-    panel.querySelector('.size').textContent = rm.out && !rm.dims ? '' : (rm.dims ? 'Floor plan: ' : 'About ') + `${m1(w)} x ${m1(d)} m | ${m2(sqftOf(rm))} m² | ${w} x ${d} ft | ${Math.round(sqftOf(rm))} sq ft` + (rm.dims ? '' : ' (estimate, no size on the floor plan)');
+    panel.querySelector('.size').textContent = rm.out && !rm.dims ? '' : (rm.dims ? '' : 'About ') + `${m2(sqftOf(rm))} m² | ${m1(w)} x ${m1(d)} m | ${w} x ${d} ft`;
     panel.querySelector('.desc').textContent = rm.desc;
     panel.querySelector('.furn').textContent = furnList(setup, rm);
-    const idea = panel.querySelector('.idea'); idea.hidden = !rm.idea; idea.textContent = rm.idea ? 'Could work as: ' + rm.idea : '';
+    const bath = panel.querySelector('.bath'); bath.hidden = !rm.bath; bath.textContent = rm.bath || '';
     const wb = panel.querySelector('.watch'); wb.hidden = rm.t == null || !videoOK; wb.textContent = `Watch in the tour at ${fmt(rm.t || 0)}`; wb.onclick = () => playAt(rm.t);
     const ph = panel.querySelector('.photos'); ph.innerHTML = '';
-    if (!rm.imgs.length) ph.innerHTML = '<p class="size">No clear shot of this space in the video or listing.</p>';
+    ph.hidden = !rm.imgs.length;
     rm.imgs.forEach((n, i) => { const im = new Image(); im.src = img(n); im.alt = rm.name + ' photo'; im.loading = 'lazy'; if (n[0] === 'z' && i === 0) im.className = 'wide'; im.onclick = () => { lb.querySelector('img').src = im.src; lb.showModal(); }; ph.appendChild(im); });
     panel.hidden = false;
     if (fly) {
@@ -266,7 +283,6 @@ async function start() {
     G.ceil.visible = (G.roof.visible && v === 'all') || walking;
     const enclosed = G.roof.visible || walking;
     M.interior.forEach(k => { M[k].envMapIntensity = enclosed ? 0.55 : 1; });
-    if (v !== 'all' && !walking) $('#tLabels').checked = true;
     updateLabels();
   }
   function updateLabels() {
@@ -274,12 +290,16 @@ async function start() {
     ROOMS.forEach(rm => { if (!rm.lblObj) return;
       const covered = (view === 'all' && rm.f === 0 && !rm.out) || (roof && !rm.out) || (rm.mini && view !== 'g' && view !== 'u' && view !== 'b') || (rm.f === -1 && view !== 'b');
       let o = rm.lblObj.parent, shown = true; while (o) { if (!o.visible) shown = false; o = o.parent; }
-      rm.lblObj.visible = !walking && shown && on && (!covered || rm === selected); });
-    labels.filter(l => l.element.classList.contains('street')).forEach(l => l.visible = on && !walking);
+      rm.lblObj.visible = !walking && shown && (on || !!rm.no) && (!covered || rm === selected); });
+    labels.filter(l => l.element.classList.contains('street') || l.element.classList.contains('gym')).forEach(l => l.visible = on && !walking);
   }
   document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { if (b.dataset.view !== 'all') $('#tRoof').checked = false; setView(b.dataset.view); });
   document.querySelectorAll('[data-time]').forEach(b => b.onclick = () => setTime(b.dataset.time));
-  document.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { const s = SHOTS[b.dataset.shot]; if (b.dataset.shot !== 'aerial') setRoof(true); setView('all'); fly = { t0: performance.now(), p0: camera.position.clone(), q0: orbit.target.clone(), p1: new THREE.Vector3(...s.pos), q1: new THREE.Vector3(...s.tgt), fov0: camera.fov, fov1: s.fov }; });
+  const flyShot = k => { const s = SHOTS[k]; fly = { t0: performance.now(), p0: camera.position.clone(), q0: orbit.target.clone(), p1: new THREE.Vector3(...s.pos), q1: new THREE.Vector3(...s.tgt), fov0: camera.fov, fov1: s.fov }; };
+  document.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { setRoof(b.dataset.shot !== 'aerial'); setView('all'); flyShot(b.dataset.shot); });
+  $('#overview').onclick = () => { select(null); $('#tRoof').checked = false; setView('x'); flyShot('rooms'); };
+  $('#fold').onclick = () => { const f = $('#nav').classList.toggle('folded'); $('#fold').setAttribute('aria-expanded', String(!f)); $('#fold').setAttribute('aria-label', f ? 'Open the sidebar' : 'Fold the sidebar'); };
+  if (innerWidth < 760) $('#fold').click();
   $('#tRoof').onchange = () => setView(view);
   $('#tLabels').onchange = updateLabels;
   let setup = null;
@@ -287,7 +307,7 @@ async function start() {
     setup = SETUPS[k] ? k : null;
     Object.keys(SETUPS).forEach(key => ['0', '1', 'b'].forEach(l => G[groupKey(key, l)].visible = key === setup));
     document.querySelectorAll('[data-setup]').forEach(b => b.classList.toggle('on', (b.dataset.setup || '') === (setup || '')));
-    $('#setupText').textContent = setup ? SETUPS[setup].text : 'No furniture shown.';
+    $('#setupText').textContent = setup ? SETUPS[setup].text : '';
     if (selected) select(selected);
   }
   document.querySelectorAll('[data-setup]').forEach(b => b.onclick = () => setSetup(b.dataset.setup));
@@ -328,7 +348,8 @@ async function start() {
     if (walkFloor === 1) camera.position.set(36.8, 0, 29.9); else if (walkFloor === -1) camera.position.set(28, 0, 33); else camera.position.set(28, 0, 28.5); } });
   addEventListener('keyup', e => keys[e.code] = false);
 
-  setView('all'); setSetup(params.get('setup') || 'b5');
+  if (params.has('shot')) { $('#tRoof').checked = true; setView('all'); } else setView('x');
+  setSetup(params.has('setup') ? params.get('setup') : 'beds');
   window.__api = { setView, setSetup, setTime, select: id => select(ROOMS.find(r => r.id === id), true), camera, orbit, G, scene, renderer, aoPass, sun, treesReady,
     shot: k => { const s = SHOTS[k]; camera.position.set(...s.pos); orbit.target.set(...s.tgt); camera.fov = s.fov; camera.updateProjectionMatrix(); orbit.update(); } };
 
