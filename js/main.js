@@ -57,6 +57,17 @@ async function start() {
     garden: { pos: [24, 3.4, 59.6], tgt: [12, 9.5, 112], fov: 64 },   // from the pergola across the lawn to the terrace (zillow-02)
     rooms: { pos: [18, 122, -52], tgt: [18, 0, 31], fov: 40 },   // bedroom overview: main and upper level side by side
   };
+  // bedroom overview: fit both floors (side by side) into the screen area right of the sidebar
+  function fitRooms() {
+    const nav = document.querySelector('#nav'), nr = nav.getBoundingClientRect();
+    const navW = innerWidth < 760 || nav.classList.contains('folded') ? 0 : nr.right + 8;
+    const v = THREE.MathUtils.degToRad(40), aspW = (innerWidth - navW) / innerHeight;
+    const dist = Math.max(62 / (Math.tan(v / 2) * aspW), 40 / Math.tan(v / 2));
+    const dir = new THREE.Vector3(0, 122, -83).normalize(), wpp = 2 * dist * Math.tan(v / 2) / innerHeight;
+    const tgt = new THREE.Vector3(4.5 + navW / 2 * wpp, 0, 31), pos = tgt.clone().add(dir.multiplyScalar(dist));
+    SHOTS.rooms = { pos: pos.toArray(), tgt: tgt.toArray(), fov: 40 };
+  }
+  if (!params.has('shot')) { if (innerWidth < 760) document.querySelector('#nav').classList.add('folded'); fitRooms(); }
   const shot = SHOTS[params.get('shot')] || SHOTS.rooms;
   camera.position.set(...shot.pos); orbit.target.set(...shot.tgt); camera.fov = shot.fov; camera.updateProjectionMatrix();
 
@@ -302,9 +313,9 @@ async function start() {
   document.querySelectorAll('[data-time]').forEach(b => b.onclick = () => setTime(b.dataset.time));
   const flyShot = k => { const s = SHOTS[k]; fly = { t0: performance.now(), p0: camera.position.clone(), q0: orbit.target.clone(), p1: new THREE.Vector3(...s.pos), q1: new THREE.Vector3(...s.tgt), fov0: camera.fov, fov1: s.fov }; };
   document.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { setRoof(b.dataset.shot !== 'aerial'); setView('all'); flyShot(b.dataset.shot); });
-  $('#overview').onclick = () => { select(null); $('#tRoof').checked = false; setView('beds'); flyShot('rooms'); };
+  $('#overview').onclick = () => { select(null); $('#tRoof').checked = false; setView('beds'); fitRooms(); flyShot('rooms'); };
   $('#fold').onclick = () => { const f = $('#nav').classList.toggle('folded'); $('#fold').setAttribute('aria-expanded', String(!f)); $('#fold').setAttribute('aria-label', f ? 'Open the sidebar' : 'Fold the sidebar'); };
-  if (innerWidth < 760) $('#fold').click();
+  if (innerWidth < 760) $('#fold').setAttribute('aria-expanded', 'false');
   $('#tRoof').onchange = () => setView(view);
   $('#tLabels').onchange = updateLabels;
   let setup = null;
